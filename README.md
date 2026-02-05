@@ -21,13 +21,13 @@ medical-agent-system/
 │   ├── agent_hospital.py
 │   ├── virtual_patient.py
 │   └── medkaasaget_zero.py
-├── experiments/          # 实验数据生成
+├── experiments/         
 │   ├── generate_data.py
 │   ├── medqa_evaluation.py
 │   ├── hallucination_test.py
 │   ├── metrics_calculator.py
 │   └── generate_report.py
-└── data/                 # 生成的数据
+└── data/                 
     ├── virtual_patients/
     ├── experiment_results/
     └── reports/
@@ -40,34 +40,14 @@ medical-agent-system/
 ```bash
 pip install -r requirements.txt
 ```
-
-### 2. 生成实验数据
-
-```bash
-# 生成虚拟患者数据
-PYTHONPATH=. python experiments/generate_data.py
-
-# 生成MedQA测试题
-PYTHONPATH=. python experiments/medqa_evaluation.py
-
-# 生成幻觉测试用例
-PYTHONPATH=. python experiments/hallucination_test.py
-
-# 计算指标
-PYTHONPATH=. python experiments/metrics_calculator.py
-
-# 生成实验报告
-PYTHONPATH=. python experiments/generate_report.py
-```
-
-### 3. 启动后端服务
+### 2. 启动后端服务
 
 ```bash
 cd backend
 python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### 4. 打开前端界面
+### 3. 打开前端界面
 
 在浏览器中打开 `frontend/index.html`，或使用HTTP服务器：
 
@@ -107,8 +87,6 @@ python -m http.server 8080
 - **实验报告**: `data/reports/experiment_report.md`
 
 ## 实验结果
-
-所有核心指标均达到或超过论文目标：
 
 | 指标 | 论文目标 | 实验结果 | 状态 |
 |------|----------|----------|------|
