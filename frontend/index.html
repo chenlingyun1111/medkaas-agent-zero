@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医学Agent新范式 - 智能医疗助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #faf5ff 0%, #f0f9ff 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #6366f1 0%, #f0abfc 100%);
+        }
+        
+        .warm-gradient {
+            background: linear-gradient(135deg, #f0abfc 0%, #a78bfa 50%, #6366f1 100%);
+        }
+        
+        .chat-message {
+            animation: fadeInUp 0.3s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .agent-card {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .skill-card {
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .sidebar-item {
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateX(4px);
+        }
+        
+        .sidebar-item.active {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, transparent 100%);
+            border-left: 3px solid #6366f1;
+        }
+        
+        .collapsible-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            overflow: hidden;
+        }
+        
+        .collapsible-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+        
+        .collapsible-content.expanded {
+            max-height: 5000px;
+            opacity: 1;
+        }
+        
+        .collapse-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .collapse-icon.rotated {
+            transform: rotate(180deg);
+        }
+        
+        .summary-text {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 前台视图：智能医疗助手 -->
+    <div id="frontend-view" class="h-screen flex flex-col">
+        <!-- 顶部导航 -->
+        <nav class="glass-card shadow-lg flex-shrink-0">
+            <div class="w-full px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 warm-gradient rounded-xl flex items-center justify-center">
+                        <i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">智能医疗助手</h1>
+                        <p class="text-xs text-gray-500">专注于患者照护</p>
+                    </div>
+                </div>
+                <button onclick="switchToBackend()" class="flex items-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 rounded-lg transition">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span>后台管理</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <div class="flex-1 overflow-hidden px-6 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full">
+                <!-- 左侧边栏：患者信息 -->
+                <div class="lg:col-span-3 space-y-4 overflow-y-auto">
+                    <!-- 患者信息卡片 -->
+                    <div class="glass-card rounded-2xl p-5 shadow-lg">
+                        <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapse('patient-info')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                                    王
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">王女士</h3>
+                                    <p class="text-xs text-gray-500">女，58岁</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-down" class="collapse-icon w-5 h-5 text-gray-400" id="icon-patient-info"></i>
+                        </div>
+                        <div class="summary-text mb-3 hidden" id="summary-patient-info">
+                            病历号：MR202501234 | 主要诊断：2型糖尿病、高血压
+                        </div>
+                        <div class="collapsible-content expanded space-y-2 text-sm" id="content-patient-info">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">病历号</span>
+                                <span class="font-medium">MR202501234</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">就诊日期</span>
+                                <span class="font-medium">2025-02-03</span>
+                            </div>
+                            <div class="pt-2 border-t border-gray-200">
+                                <div class="text-xs text-gray-500 mb-1">主要诊断</div>
+                                <div class="flex flex-wrap gap-1">
+                                    <span class="px-2 py-1 bg-orange-100 text-orange-700 rounded text-xs">2型糖尿病</span>
+                                    <span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs">高血压</span>
+                                </div>
+                                <div class="text-xs text-gray-500 mt-2">病程：糖尿病8年，高血压5年</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 健康指标 -->
+                    <div class="glass-card rounded-2xl p-5 shadow-lg">
+                        <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapse('health-indicators')">
+                            <h4 class="font-semibold text-gray-800 flex items-center gap-2">
+                                <i data-lucide="activity" class="w-4 h-4 text-indigo-600"></i>
+                                健康指标
+                            </h4>
+                            <i data-lucide="chevron-down" class="collapse-icon w-5 h-5 text-gray-400" id="icon-health-indicators"></i>
+                        </div>
+                        <div class="summary-text mb-3 hidden" id="summary-health-indicators">
+                            空腹血糖7.2↑ | HbA1c 7.5% | 血压138/88↑ | BMI 26.5 | eGFR 72
+                        </div>
+                        <div class="collapsible-content expanded space-y-3" id="content-health-indicators">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-600">空腹血糖</span>
+                                    <span class="font-medium text-yellow-600">7.2 mmol/L</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-yellow-500 h-2 rounded-full" style="width: 72%"></div>
+                                </div>
+                                <div class="text-xs text-yellow-600 mt-1">偏高</div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-600">HbA1c</span>
+                                    <span class="font-medium text-orange-600">7.5%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-orange-500 h-2 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <div class="text-xs text-orange-600 mt-1">控制一般</div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-600">血压</span>
+                                    <span class="font-medium text-yellow-600">138/88</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-yellow-500 h-2 rounded-full" style="width: 78%"></div>
+                                </div>
+                                <div class="text-xs text-yellow-600 mt-1">略高</div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-600">BMI</span>
+                                    <span class="font-medium text-orange-600">26.5</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-orange-500 h-2 rounded-full" style="width: 80%"></div>
+                                </div>
+                                <div class="text-xs text-orange-600 mt-1">超重</div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-600">eGFR</span>
+                                    <span class="font-medium text-blue-600">72 ml/min</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 72%"></div>
+                                </div>
+                                <div class="text-xs text-blue-600 mt-1">轻度下降</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 近期就诊记录 -->
+                    <div class="glass-card rounded-2xl p-5 shadow-lg">
+                        <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapse('recent-visits')">
+                            <h4 class="font-semibold text-gray-800 flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4 text-indigo-600"></i>
+                                近期就诊
+                            </h4>
+                            <i data-lucide="chevron-down" class="collapse-icon w-5 h-5 text-gray-400" id="icon-recent-visits"></i>
+                        </div>
+                        <div class="summary-text mb-3 hidden" id="summary-recent-visits">
+                            最近2次：2025-01-15内分泌科 | 2024-12-20心内科
+                        </div>
+                        <div class="collapsible-content expanded space-y-3" id="content-recent-visits">
+                            <div class="text-sm">
+                                <div class="font-medium text-gray-800">2025-01-15</div>
+                                <div class="text-gray-600">内分泌科</div>
+                                <div class="text-xs text-gray-500 mt-1">诊断：糖尿病常规随访</div>
+                            </div>
+                            <div class="text-sm">
+                                <div class="font-medium text-gray-800">2024-12-20</div>
+                                <div class="text-gray-600">心内科</div>
+                                <div class="text-xs text-gray-500 mt-1">诊断：高血压年度评估</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 用药提醒 -->
+                    <div class="glass-card rounded-2xl p-5 shadow-lg border-l-4 border-orange-400">
+                        <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapse('medication-reminder')">
+                            <h4 class="font-semibold text-gray-800 flex items-center gap-2">
+                                <i data-lucide="pill" class="w-4 h-4 text-orange-600"></i>
+                                用药提醒
+                            </h4>
+                            <i data-lucide="chevron-down" class="collapse-icon w-5 h-5 text-gray-400" id="icon-medication-reminder"></i>
+                        </div>
+                        <div class="summary-text mb-3 hidden" id="summary-medication-reminder">
+                            3种药物：二甲双胍、厄贝沙坦、阿司匹林肠溶片
+                        </div>
+                        <div class="collapsible-content expanded space-y-2 text-sm" id="content-medication-reminder">
+                            <div class="flex items-start gap-2">
+                                <span class="status-indicator bg-orange-400 mt-1.5"></span>
+                                <div>
+                                    <div class="font-medium">二甲双胍</div>
+                                    <div class="text-gray-600">500mg，每日2次</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="status-indicator bg-red-400 mt-1.5"></span>
+                                <div>
+                                    <div class="font-medium">厄贝沙坦</div>
+                                    <div class="text-gray-600">150mg，每日1次</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="status-indicator bg-green-400 mt-1.5"></span>
+                                <div>
+                                    <div class="font-medium">阿司匹林肠溶片</div>
+                                    <div class="text-gray-600">100mg，每日1次</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中间：AI医疗助手 -->
+                <div class="lg:col-span-6 space-y-4 overflow-y-auto">
+                    <!-- AI对话区域 -->
+                    <div class="glass-card rounded-2xl p-6 shadow-lg flex flex-col" style="height: calc(100vh - 250px);">
+                        <div class="flex items-center gap-3 mb-4 pb-4 border-b cursor-pointer" onclick="toggleCollapse('ai-chat')">
+                            <div class="w-10 h-10 warm-gradient rounded-full flex items-center justify-center">
+                                <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800">AI医疗助手</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="status-indicator bg-green-400"></span>
+                                <span class="text-xs text-gray-500">在线</span>
+                                <i data-lucide="chevron-down" class="collapse-icon w-5 h-5 text-gray-400 ml-2" id="icon-ai-chat"></i>
+                            </div>
+                        </div>
+                        <div class="summary-text mb-3 hidden pb-4 border-b" id="summary-ai-chat">
+                            正在进行慢性病随访评估，已拆解5个子任务，调用3个技能，检索2份指南
+                        </div>
+
+                        <!-- 消息流 -->
+                        <div id="chat-messages" class="collapsible-content expanded flex-1 overflow-y-auto space-y-4 mb-4" id="content-ai-chat-messages">
+                            <div class="chat-message">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="bot" class="w-4 h-4 text-indigo-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="bg-indigo-50 rounded-2xl rounded-tl-none p-4">
+                                            <p class="text-gray-800">王女士您好，欢迎进行本月的慢性病随访。我是您的AI医疗助手，将协助您完成本次随访评估。请告诉我您最近的血糖控制情况如何？</p>
+                                        </div>
+                                        <div class="mt-2 flex flex-wrap gap-2">
+                                            <span class="skill-badge bg-purple-100 text-purple-700">
+                                                <i data-lucide="zap" class="w-3 h-3"></i>
+                                                监督者Agent
+                                            </span>
+                                            <span class="skill-badge bg-blue-100 text-blue-700">
+                                                <i data-lucide="user-md" class="w-3 h-3"></i>
+                                                慢性病管理Agent
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-message">
+                                <div class="flex items-start gap-3 justify-end">
+                                    <div class="flex-1 text-right">
+                                        <div class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-2xl rounded-tr-none p-4 inline-block">
+                                            <p>最近血糖有点高，早上测了空腹7.8，餐后有时候超过11。血压也稍微有点高，138/88左右。我一直在按时吃药，但感觉控制得不太好。</p>
+                                        </div>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="user" class="w-4 h-4 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-message">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i data-lucide="bot" class="w-4 h-4 text-indigo-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="bg-indigo-50 rounded-2xl rounded-tl-none p-4">
+                                            <p class="text-gray-800 mb-3">我理解您的担忧。监督者Agent已将本次随访拆解为以下子任务：</p>
+                                            <div class="bg-white rounded-lg p-3 mb-3 space-y-2 text-sm">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                                                    <span>1. 血糖控制评估（当前HbA1c: 7.5%）</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                                                    <span>2. 用药依从性核查</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                                                    <span>3. 并发症风险筛查（肾病、心血管）</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                                                    <span>4. 生活方式评估</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                                                    <span>5. 随访建议生成</span>
+                                                </div>
+                                            </div>
+                                            <p class="text-gray-800 mb-3">正在执行技能调用和知识检索：</p>
+                                            <div class="space-y-2 text-sm">
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="zap" class="w-4 h-4 text-purple-500"></i>
+                                                    <span>已调用：HbA1c目标评估技能（当前7.5% → 建议目标&lt;7.0%）</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="zap" class="w-4 h-4 text-purple-500"></i>
+                                                    <span>已调用：eGFR计算与CKD分期技能（72 ml/min → G2期）</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="zap" class="w-4 h-4 text-purple-500"></i>
+                                                    <span>已调用：心血管风险ASCVD评分技能（中风险）</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="book-open" class="w-4 h-4 text-blue-500"></i>
+                                                    <span>已检索：《中国2型糖尿病防治指南(2024)》</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="book-open" class="w-4 h-4 text-blue-500"></i>
+                                                    <span>已检索：KDIGO慢性肾脏病分期标准</span>
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <i data-lucide="database" class="w-4 h-4 text-green-500"></i>
+                                                    <span>经验基检索：相似案例匹配度 88%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2 flex flex-wrap gap-2">
+                                            <span class="skill-badge bg-purple-100 text-purple-700">
+                                                <i data-lucide="zap" class="w-3 h-3"></i>
+                                                任务拆解
+                                            </span>
+                                            <span class="skill-badge bg-indigo-100 text-indigo-700">
+                                                <i data-lucide="calculator" class="w-3 h-3"></i>
+                                                HbA1c评估
+                                            </span>
+                                            <span class="skill-badge bg-green-100 text-green-700">
+                                                <i data-lucide="activity" class="w-3 h-3"></i>
+                                                eGFR计算
+                                            </span>
+                                            <span class="skill-badge bg-blue-100 text-blue-700">
+                                                <i data-lucide="book-open" class="w-3 h-3"></i>
+                                                知识库检索
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 输入框 -->
+                        <div class="collapsible-content expanded flex gap-2" id="content-ai-chat-input">
+                            <input type="text" id="chat-input" placeholder="输入您的问题..." 
+                                class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button onclick="sendMessage()" class="px-6 py-3 warm-gradient text-white rounded-xl hover:opacity-90 transition flex items-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>发送</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 健康知识推荐 -->
+                    <div class="glass-card rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapse('health-knowledge')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-800">健康知识推荐</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="collapse-icon w-5 h-5 text-gray-400" id="icon-health-knowledge"></i>
+                        </div>
+                        <div class="summary-text mb-3 hidden" id="summary-health-knowledge">
+                            推荐：糖尿病饮食管理、高血压患者运动指南
+                        </div>
+                        <div class="collapsible-content expanded grid grid-cols-1 md:grid-cols-2 gap-4" id="content-health-knowledge">
+                            <div class="bg-blue-50 rounded-xl p-4 border border-blue-100">
+                                <h4 class="font-semibold text-gray-800 mb-2">糖尿病饮食管理</h4>
+                                <p class="text-sm text-gray-600">了解血糖指数、碳水化合物计数和健康饮食搭配，帮助您更好地控制血糖...</p>
+                                <button class="mt-2 text-sm text-blue-600 hover:text-blue-700 font-medium">阅读更多 →</button>
+                            </div>
+                            <div class="bg-purple-50 rounded-xl p-4 border border-purple-100">
+                                <h4 class="font-semibold text-gray-800 mb-2">高血压患者运动指南</h4>
+                                <p class="text-sm text-gray-600">适合高血压患者的运动类型、强度和频率，以及运动时的注意事项...</p>
+                                <button class="mt-2 text-sm text-purple-600 hover:text-purple-700 font-medium">阅读更多 →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：慢性病随访建议 -->
+                <div class="lg:col-span-3 space-y-4 overflow-y-auto">
+                    <!-- AI诊断建议卡片 -->
+                    <div class="glass-card rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapse('follow-up-advice')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="stethoscope" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-800">慢性病随访建议</h3>
+                            </div>
+                            <i data-lucide="chevron-down" class="collapse-icon w-5 h-5 text-gray-400" id="icon-follow-up-advice"></i>
+                        </div>
+                        <div class="summary-text mb-3 hidden" id="summary-follow-up-advice">
+                            4项建议：血糖控制需改进 | 并发症风险需关注 | 用药调整建议 | 红旗征警示
+                        </div>
+                        <div class="collapsible-content expanded space-y-4" id="content-follow-up-advice">
+                            <!-- 血糖控制评估 -->
+                            <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-xl p-4 border-l-4 border-orange-500">
+                                <div class="flex items-center justify-between mb-2 cursor-pointer" onclick="toggleCollapse('blood-sugar-assessment')">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">血糖控制评估</h4>
+                                        <p class="text-sm text-gray-600 mt-1">当前HbA1c: 7.5% → 建议目标: &lt;7.0%</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="text-right">
+                                            <div class="text-2xl font-bold text-orange-600">需改进</div>
+                                            <div class="text-xs text-gray-500">控制状态</div>
+                                        </div>
+                                        <i data-lucide="chevron-down" class="collapse-icon w-4 h-4 text-gray-400" id="icon-blood-sugar-assessment"></i>
+                                    </div>
+                                </div>
+                                <div class="summary-text mb-2 hidden text-sm" id="summary-blood-sugar-assessment">
+                                    HbA1c 7.5%需改进，建议目标&lt;7.0%，基于指南和技能评估
+                                </div>
+                                <div class="collapsible-content expanded" id="content-blood-sugar-assessment">
+                                <div class="mt-3 text-sm text-gray-700">
+                                    <p class="mb-2"><strong>【证据优先】依据来源：</strong></p>
+                                    <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                        <li>《中国2型糖尿病防治指南(2024)》第3.2节：HbA1c目标值设定</li>
+                                        <li>技能计算结果：HbA1c目标评估技能（skill-hba1c-target）</li>
+                                        <li>经验基案例相似度：88%（类似患者通过调整用药HbA1c从8.2%降至6.9%）</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 text-sm text-gray-700">
+                                    <p class="mb-2"><strong>【可验证计算】技能调用结果：</strong></p>
+                                    <div class="bg-white rounded-lg p-3 space-y-1 text-xs">
+                                        <div>• HbA1c目标评估技能：当前7.5% → 建议&lt;7.0%（基于年龄58岁、无严重并发症）</div>
+                                        <div>• 空腹血糖：7.2 mmol/L（目标：4.4-7.0）</div>
+                                        <div>• 餐后血糖：&gt;11 mmol/L（目标：&lt;10.0）</div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    <span class="skill-badge bg-orange-100 text-orange-700">
+                                        <i data-lucide="calculator" class="w-3 h-3"></i>
+                                        HbA1c评估技能
+                                    </span>
+                                    <span class="skill-badge bg-blue-100 text-blue-700">
+                                        <i data-lucide="book-open" class="w-3 h-3"></i>
+                                        指南检索
+                                    </span>
+                                </div>
+                                </div>
+                            </div>
+
+                            <!-- 并发症风险评估 -->
+                            <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-4 border-l-4 border-blue-500">
+                                <div class="flex items-center justify-between mb-2 cursor-pointer" onclick="toggleCollapse('complication-risk')">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">并发症风险评估</h4>
+                                        <p class="text-sm text-gray-600 mt-1">eGFR: 72 ml/min (G2期) | 心血管风险: 中风险</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="text-right">
+                                            <div class="text-2xl font-bold text-blue-600">需关注</div>
+                                            <div class="text-xs text-gray-500">风险等级</div>
+                                        </div>
+                                        <i data-lucide="chevron-down" class="collapse-icon w-4 h-4 text-gray-400" id="icon-complication-risk"></i>
+                                    </div>
+                                </div>
+                                <div class="summary-text mb-2 hidden text-sm" id="summary-complication-risk">
+                                    eGFR 72 ml/min (G2期)，ASCVD风险12%中风险，需定期监测
+                                </div>
+                                <div class="collapsible-content expanded" id="content-complication-risk">
+                                <div class="mt-3 text-sm text-gray-700">
+                                    <p class="mb-2"><strong>【证据优先】依据来源：</strong></p>
+                                    <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                        <li>KDIGO慢性肾脏病分期标准（2024版）</li>
+                                        <li>技能计算结果：eGFR计算与CKD分期技能（skill-egfr）</li>
+                                        <li>技能计算结果：ASCVD风险评分技能（skill-ascvd）</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 text-sm text-gray-700">
+                                    <p class="mb-2"><strong>【可验证计算】技能调用结果：</strong></p>
+                                    <div class="bg-white rounded-lg p-3 space-y-1 text-xs">
+                                        <div>• eGFR计算技能：72 ml/min → CKD G2期（轻度下降）</div>
+                                        <div>• ASCVD风险评分：10年风险 12%（中风险）</div>
+                                        <div>• 建议：每3-6个月复查eGFR，监测尿蛋白</div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 bg-yellow-50 border border-yellow-200 rounded-lg p-3 text-sm">
+                                    <p class="font-medium text-yellow-800 mb-1"><i data-lucide="alert-triangle" class="w-4 h-4 inline"></i> 【失败可学习】经验基提醒：</p>
+                                    <p class="text-yellow-700 text-xs">类似案例显示，未充分评估肾功能可能导致二甲双胍剂量建议过高。系统已自动检查eGFR，当前72 ml/min可继续使用二甲双胍，但需定期监测。</p>
+                                </div>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    <span class="skill-badge bg-green-100 text-green-700">
+                                        <i data-lucide="activity" class="w-3 h-3"></i>
+                                        eGFR计算技能
+                                    </span>
+                                    <span class="skill-badge bg-purple-100 text-purple-700">
+                                        <i data-lucide="heart" class="w-3 h-3"></i>
+                                        ASCVD评分
+                                    </span>
+                                </div>
+                                </div>
+                            </div>
+
+                            <!-- 用药建议 -->
+                            <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border-l-4 border-green-500">
+                                <div class="flex items-center justify-between mb-2 cursor-pointer" onclick="toggleCollapse('medication-advice')">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">用药调整建议</h4>
+                                        <p class="text-sm text-gray-600 mt-1">基于当前血糖控制情况</p>
+                                    </div>
+                                    <i data-lucide="chevron-down" class="collapse-icon w-4 h-4 text-gray-400" id="icon-medication-advice"></i>
+                                </div>
+                                <div class="summary-text mb-2 hidden text-sm" id="summary-medication-advice">
+                                    建议增加二甲双胍剂量或加用DPP-4抑制剂，继续使用厄贝沙坦
+                                </div>
+                                <div class="collapsible-content expanded" id="content-medication-advice">
+                                <div class="mt-3 text-sm text-gray-700">
+                                    <p class="mb-2"><strong>【证据优先】依据来源：</strong></p>
+                                    <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                        <li>《中国2型糖尿病防治指南(2024)》第5.3节：降糖药物选择</li>
+                                        <li>技能调用：药物相互作用检查技能（skill-drug-interaction）</li>
+                                        <li>当前用药：二甲双胍500mg bid + 厄贝沙坦150mg qd</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 bg-white rounded-lg p-3 text-sm">
+                                    <p class="font-medium mb-2">建议：</p>
+                                    <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                        <li>考虑增加二甲双胍剂量至1000mg bid（需监测肾功能）</li>
+                                        <li>或加用DPP-4抑制剂（如西格列汀）</li>
+                                        <li>继续使用厄贝沙坦控制血压，目标&lt;130/80 mmHg</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    <span class="skill-badge bg-orange-100 text-orange-700">
+                                        <i data-lucide="shield-check" class="w-3 h-3"></i>
+                                        药物相互作用检查
+                                    </span>
+                                    <span class="skill-badge bg-blue-100 text-blue-700">
+                                        <i data-lucide="brain" class="w-3 h-3"></i>
+                                        临床推理Agent
+                                    </span>
+                                </div>
+                                </div>
+                            </div>
+
+                            <!-- 分诊升级边界 -->
+                            <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-4 border-l-4 border-red-500">
+                                <div class="flex items-center justify-between mb-2 cursor-pointer" onclick="toggleCollapse('red-flag-warning')">
+                                    <div class="flex items-start gap-3">
+                                        <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">【分诊升级边界】红旗征警示</h4>
+                                            <p class="text-sm text-gray-700 mt-1">若出现以下情况，请立即就医或急诊评估</p>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="chevron-down" class="collapse-icon w-4 h-4 text-gray-400" id="icon-red-flag-warning"></i>
+                                </div>
+                                <div class="summary-text mb-2 hidden text-sm" id="summary-red-flag-warning">
+                                    5项红旗征：血糖&gt;16.7、视力下降、足部异常、胸闷胸痛、血压&gt;180/110
+                                </div>
+                                <div class="collapsible-content expanded" id="content-red-flag-warning">
+                                    <div class="mb-3">
+                                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-600">
+                                            <li>血糖持续&gt;16.7 mmol/L或出现酮症酸中毒症状（恶心、呕吐、呼吸深快）</li>
+                                            <li>视力突然下降、视物模糊</li>
+                                            <li>足部出现溃疡、感染或感觉异常</li>
+                                            <li>胸闷、胸痛或心悸</li>
+                                            <li>血压持续&gt;180/110 mmHg</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                    <div class="mt-3 bg-white rounded-lg p-3 text-xs text-gray-600 border-l-2 border-gray-300 pl-3">
+                                        <p><strong>责任边界声明：</strong>本建议仅供参考，所有用药调整必须遵医嘱执行。系统建议基于当前数据生成，实际诊疗决策需结合临床医生专业判断。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 后台视图：Agent管理系统 -->
+    <div id="backend-view" class="min-h-screen hidden overflow-y-auto">
+        <!-- 顶部导航 -->
+        <nav class="glass-card shadow-lg">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 warm-gradient rounded-xl flex items-center justify-center">
+                        <i data-lucide="settings" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Agent管理系统</h1>
+                        <p class="text-xs text-gray-500">医学Agent新范式管理平台</p>
+                    </div>
+                </div>
+                <button onclick="switchToFrontend()" class="flex items-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 rounded-lg transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>返回前台</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <!-- 侧边导航 -->
+                <div class="lg:col-span-1">
+                    <div class="glass-card rounded-2xl p-4 shadow-lg">
+                        <nav class="space-y-2">
+                            <button onclick="showSection('agents')" class="sidebar-item active w-full text-left px-4 py-3 rounded-lg flex items-center gap-3">
+                                <i data-lucide="users" class="w-5 h-5 text-indigo-600"></i>
+                                <span class="font-medium">Agent管理</span>
+                            </button>
+                            <button onclick="showSection('knowledge')" class="sidebar-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3">
+                                <i data-lucide="database" class="w-5 h-5 text-indigo-600"></i>
+                                <span class="font-medium">知识库</span>
+                            </button>
+                            <button onclick="showSection('skills')" class="sidebar-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3">
+                                <i data-lucide="zap" class="w-5 h-5 text-indigo-600"></i>
+                                <span class="font-medium">技能库</span>
+                            </button>
+                            <button onclick="showSection('tools')" class="sidebar-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3">
+                                <i data-lucide="wrench" class="w-5 h-5 text-indigo-600"></i>
+                                <span class="font-medium">工具配置</span>
+                            </button>
+                            <button onclick="showSection('experience')" class="sidebar-item w-full text-left px-4 py-3 rounded-lg flex items-center gap-3">
+                                <i data-lucide="brain" class="w-5 h-5 text-indigo-600"></i>
+                                <span class="font-medium">经验基</span>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- 内容区域 -->
+                <div class="lg:col-span-4">
+                    <!-- Agent管理 -->
+                    <div id="section-agents" class="content-section mt-8">
+                        <div class="glass-card rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">Agent管理</h2>
+                                <button class="px-4 py-2 warm-gradient text-white rounded-lg hover:opacity-90 transition flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>创建Agent</span>
+                                </button>
+                            </div>
+                            <p class="text-gray-600 mb-6">管理多代理协作网络中的专家Agent，包括监督者Agent和各类专科Agent。</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                                <div class="agent-card bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-indigo-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">监督者Agent</h3>
+                                                <p class="text-xs text-gray-500">Supervisor</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">负责解析用户指令，拆解子任务，并分发给相应的专家Agent。在慢性病随访中，将随访任务拆解为血糖评估、用药核查、并发症筛查等子任务。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-indigo-100 text-indigo-700">总控大脑</span>
+                                        <span class="skill-badge bg-purple-100 text-purple-700">任务分发</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl p-6 border border-orange-100">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">慢性病管理Agent</h3>
+                                                <p class="text-xs text-gray-500">Chronic Disease Management</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">专注糖尿病、高血压等慢性病的随访管理，包括血糖/血压控制评估、用药调整建议、并发症风险筛查。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-orange-100 text-orange-700">糖尿病</span>
+                                        <span class="skill-badge bg-amber-100 text-amber-700">高血压</span>
+                                        <span class="skill-badge bg-red-100 text-red-700">随访管理</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-100">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="utensils" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">营养评估Agent</h3>
+                                                <p class="text-xs text-gray-500">Nutrition Assessment</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">评估患者饮食结构、BMI、体重变化，提供个性化的营养和体重管理建议。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-green-100 text-green-700">饮食管理</span>
+                                        <span class="skill-badge bg-emerald-100 text-emerald-700">体重控制</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-xl p-6 border border-red-100">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="pill" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">用药审查Agent</h3>
+                                                <p class="text-xs text-gray-500">Medication Review</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">检查用药依从性、药物相互作用、剂量合理性，评估用药安全性并提供调整建议。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-red-100 text-red-700">依从性</span>
+                                        <span class="skill-badge bg-pink-100 text-pink-700">相互作用</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-6 border border-blue-100">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="search" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">文献检索Agent</h3>
+                                                <p class="text-xs text-gray-500">Literature Search</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">查询PubMed/UpToDate最新医学证据，支持循证医学决策。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-blue-100 text-blue-700">PubMed</span>
+                                        <span class="skill-badge bg-cyan-100 text-cyan-700">UpToDate</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="brain" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">临床推理Agent</h3>
+                                                <p class="text-xs text-gray-500">Clinical Reasoning</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">基于GRADE体系生成临床推荐，执行复杂诊断推理。</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-purple-100 text-purple-700">GRADE</span>
+                                        <span class="skill-badge bg-pink-100 text-pink-700">诊断推理</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 知识库 -->
+                    <div id="section-knowledge" class="content-section hidden mt-8">
+                        <div class="glass-card rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">知识库</h2>
+                                <button class="px-4 py-2 warm-gradient text-white rounded-lg hover:opacity-90 transition flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>添加知识</span>
+                                </button>
+                            </div>
+                            <p class="text-gray-600 mb-6">管理医学知识条目、临床指南和标准术语体系（FHIR、SNOMED CT等）。</p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-md transition">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <h3 class="font-semibold text-gray-800">《中国2型糖尿病防治指南(2024)》</h3>
+                                                <span class="skill-badge bg-blue-100 text-blue-700">临床指南</span>
+                                            </div>
+                                            <p class="text-sm text-gray-600 mb-2">中华医学会糖尿病学分会发布的最新版糖尿病防治指南，涵盖诊断标准、血糖控制目标、降糖药物选择、并发症筛查等核心内容。</p>
+                                            <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                                                <span>来源：中华医学会糖尿病学分会</span>
+                                                <span>•</span>
+                                                <span>更新：2024-03-15</span>
+                                                <span>•</span>
+                                                <span>引用次数：1,234</span>
+                                            </div>
+                                        </div>
+                                        <button class="ml-4 text-indigo-600 hover:text-indigo-700">
+                                            <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-md transition">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <h3 class="font-semibold text-gray-800">《中国高血压防治指南(2024)》</h3>
+                                                <span class="skill-badge bg-red-100 text-red-700">临床指南</span>
+                                            </div>
+                                            <p class="text-sm text-gray-600 mb-2">国家心血管病中心发布的高血压防治指南，包括血压分级、目标值设定、降压药物选择原则和联合用药方案。</p>
+                                            <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                                                <span>来源：国家心血管病中心</span>
+                                                <span>•</span>
+                                                <span>更新：2024-02-20</span>
+                                                <span>•</span>
+                                                <span>引用次数：856</span>
+                                            </div>
+                                        </div>
+                                        <button class="ml-4 text-indigo-600 hover:text-indigo-700">
+                                            <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-md transition">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <h3 class="font-semibold text-gray-800">KDIGO慢性肾脏病分期标准</h3>
+                                                <span class="skill-badge bg-green-100 text-green-700">分期标准</span>
+                                            </div>
+                                            <p class="text-sm text-gray-600 mb-2">改善全球肾脏病预后组织（KDIGO）发布的CKD分期标准，基于eGFR和尿蛋白水平进行分期，指导糖尿病肾病等慢性肾脏病的诊断和管理。</p>
+                                            <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                                                <span>来源：KDIGO</span>
+                                                <span>•</span>
+                                                <span>更新：2024-12-01</span>
+                                                <span>•</span>
+                                                <span>引用次数：567</span>
+                                            </div>
+                                        </div>
+                                        <button class="ml-4 text-indigo-600 hover:text-indigo-700">
+                                            <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-md transition">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <h3 class="font-semibold text-gray-800">糖尿病并发症筛查流程</h3>
+                                                <span class="skill-badge bg-purple-100 text-purple-700">筛查流程</span>
+                                            </div>
+                                            <p class="text-sm text-gray-600 mb-2">标准化的糖尿病并发症筛查流程，包括糖尿病肾病、视网膜病变、神经病变、心血管疾病等的筛查频率和检查项目。</p>
+                                            <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                                                <span>来源：中国2型糖尿病防治指南</span>
+                                                <span>•</span>
+                                                <span>更新：2024-03-15</span>
+                                                <span>•</span>
+                                                <span>引用次数：423</span>
+                                            </div>
+                                        </div>
+                                        <button class="ml-4 text-indigo-600 hover:text-indigo-700">
+                                            <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-md transition">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <h3 class="font-semibold text-gray-800">SNOMED CT 术语映射</h3>
+                                                <span class="skill-badge bg-indigo-100 text-indigo-700">术语体系</span>
+                                            </div>
+                                            <p class="text-sm text-gray-600 mb-2">标准化的医学术语编码系统，支持语义互操作，包括糖尿病、高血压等慢性病的标准编码。</p>
+                                            <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                                                <span>来源：SNOMED International</span>
+                                                <span>•</span>
+                                                <span>更新：2024-12-01</span>
+                                                <span>•</span>
+                                                <span>引用次数：234</span>
+                                            </div>
+                                        </div>
+                                        <button class="ml-4 text-indigo-600 hover:text-indigo-700">
+                                            <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 技能库 -->
+                    <div id="section-skills" class="content-section hidden mt-8">
+                        <div class="glass-card rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">技能库</h2>
+                                <button class="px-4 py-2 warm-gradient text-white rounded-lg hover:opacity-90 transition flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>创建技能</span>
+                                </button>
+                            </div>
+                            <p class="text-gray-600 mb-6">管理可复用的临床技能模板，将医学知识转化为可执行的程序性逻辑。</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                                <div class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl p-6 border border-orange-100">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="target" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h3 class="font-semibold text-gray-800">HbA1c目标评估与分级</h3>
+                                            <p class="text-xs text-gray-500">技能ID: skill-hba1c-target</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">根据患者年龄、并发症情况、低血糖风险等因素，个性化评估HbA1c控制目标（如&lt;7.0%、&lt;7.5%、&lt;8.0%），并判断当前控制状态。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="skill-badge bg-orange-100 text-orange-700">Python</span>
+                                            <span class="skill-badge bg-amber-100 text-amber-700">已验证</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">调用次数: 1,234</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-100">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h3 class="font-semibold text-gray-800">eGFR计算与CKD分期</h3>
+                                            <p class="text-xs text-gray-500">技能ID: skill-egfr</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">根据血清肌酐、年龄、性别、种族等信息，使用CKD-EPI公式计算eGFR，并按照KDIGO标准自动进行CKD分期（G1-G5）。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="skill-badge bg-green-100 text-green-700">Python</span>
+                                            <span class="skill-badge bg-emerald-100 text-emerald-700">已验证</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">调用次数: 856</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-xl p-6 border border-red-100">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h3 class="font-semibold text-gray-800">心血管风险ASCVD评分</h3>
+                                            <p class="text-xs text-gray-500">技能ID: skill-ascvd</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">基于年龄、性别、血压、血脂、糖尿病等危险因素，计算10年动脉粥样硬化性心血管疾病（ASCVD）风险，并分级为低、中、高风险。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="skill-badge bg-red-100 text-red-700">Python</span>
+                                            <span class="skill-badge bg-pink-100 text-pink-700">已验证</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">调用次数: 623</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-6 border border-blue-100">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="pill" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h3 class="font-semibold text-gray-800">糖尿病用药调整建议</h3>
+                                            <p class="text-xs text-gray-500">技能ID: skill-diabetes-med-adjust</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">根据当前血糖控制情况、eGFR、低血糖风险、患者偏好等因素，基于《中国2型糖尿病防治指南》生成个性化的用药调整建议。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="skill-badge bg-blue-100 text-blue-700">规则引擎</span>
+                                            <span class="skill-badge bg-cyan-100 text-cyan-700">已验证</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">调用次数: 789</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl p-6 border border-purple-100">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h3 class="font-semibold text-gray-800">药物相互作用检查</h3>
+                                            <p class="text-xs text-gray-500">技能ID: skill-drug-interaction</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">检查患者当前用药与新增药物的相互作用，评估安全性风险，特别关注二甲双胍与肾功能的关系。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="skill-badge bg-purple-100 text-purple-700">API</span>
+                                            <span class="skill-badge bg-indigo-100 text-indigo-700">已验证</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">调用次数: 1,456</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="calculator" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h3 class="font-semibold text-gray-800">CHA2DS2-VASc评分计算</h3>
+                                            <p class="text-xs text-gray-500">技能ID: skill-cha2ds2-vasc</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">自动化计算心房颤动患者的卒中风险评分，根据结果分级推荐抗凝方案。</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="skill-badge bg-indigo-100 text-indigo-700">Python</span>
+                                            <span class="skill-badge bg-purple-100 text-purple-700">已验证</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">调用次数: 234</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 工具配置 -->
+                    <div id="section-tools" class="content-section hidden mt-8">
+                        <div class="glass-card rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">工具配置</h2>
+                                <button class="px-4 py-2 warm-gradient text-white rounded-lg hover:opacity-90 transition flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>添加工具</span>
+                                </button>
+                            </div>
+                            <p class="text-gray-600 mb-6">配置Agent可调用的外部API接口和系统集成，支持工具调用能力。</p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="database" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">PubMed API</h3>
+                                                <p class="text-xs text-gray-500">文献检索服务</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <div class="ml-15 space-y-2 text-sm">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">端点:</span>
+                                            <code class="flex-1 bg-gray-100 px-2 py-1 rounded">https://api.ncbi.nlm.nih.gov/lit/...</code>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">状态:</span>
+                                            <span class="text-green-600">已连接</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">调用次数:</span>
+                                            <span>1,234</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="pill" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">药物数据库API</h3>
+                                                <p class="text-xs text-gray-500">药物信息与相互作用</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <div class="ml-15 space-y-2 text-sm">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">端点:</span>
+                                            <code class="flex-1 bg-gray-100 px-2 py-1 rounded">https://api.drugbank.com/v1/...</code>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">状态:</span>
+                                            <span class="text-green-600">已连接</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">调用次数:</span>
+                                            <span>856</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center">
+                                                <i data-lucide="file-text" class="w-6 h-6 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h3 class="font-semibold text-gray-800">FHIR服务器</h3>
+                                                <p class="text-xs text-gray-500">HL7 FHIR资源服务</p>
+                                            </div>
+                                        </div>
+                                        <span class="status-indicator bg-green-400"></span>
+                                    </div>
+                                    <div class="ml-15 space-y-2 text-sm">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">端点:</span>
+                                            <code class="flex-1 bg-gray-100 px-2 py-1 rounded">https://fhir.example.com/r4/...</code>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">状态:</span>
+                                            <span class="text-green-600">已连接</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-gray-600 w-20">调用次数:</span>
+                                            <span>2,456</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 经验基 -->
+                    <div id="section-experience" class="content-section hidden mt-8">
+                        <div class="glass-card rounded-2xl p-6 shadow-lg">
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-2xl font-bold text-gray-800">经验基</h2>
+                                <button class="px-4 py-2 warm-gradient text-white rounded-lg hover:opacity-90 transition flex items-center gap-2">
+                                    <i data-lucide="filter" class="w-4 h-4"></i>
+                                    <span>筛选</span>
+                                </button>
+                            </div>
+                            <p class="text-gray-600 mb-6">存储成功/失败案例和反思记录，用于持续学习和避免重复错误。</p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border-l-4 border-green-500">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div>
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <span class="skill-badge bg-green-100 text-green-700">成功案例</span>
+                                                <span class="text-xs text-gray-500">2025-01-28</span>
+                                            </div>
+                                            <h3 class="font-semibold text-gray-800 mb-2">慢性病随访成功案例：HbA1c控制改善</h3>
+                                            <p class="text-sm text-gray-600 mb-3">通过个性化随访计划，结合HbA1c目标评估技能和用药调整建议，患者HbA1c从8.2%成功降至6.9%，达到控制目标。</p>
+                                        </div>
+                                        <i data-lucide="check-circle" class="w-6 h-6 text-green-500 flex-shrink-0"></i>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-3 text-sm">
+                                        <p class="font-medium mb-2">关键决策点：</p>
+                                        <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                            <li>正确评估患者HbA1c目标（年龄58岁，无严重并发症 → 目标&lt;7.0%）</li>
+                                            <li>调用eGFR计算技能确认肾功能正常（eGFR 78 ml/min），可安全增加二甲双胍剂量</li>
+                                            <li>基于指南推荐，加用DPP-4抑制剂，避免低血糖风险</li>
+                                            <li>定期随访监测，及时调整方案</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-orange-100 text-orange-700">HbA1c评估</span>
+                                        <span class="skill-badge bg-green-100 text-green-700">eGFR计算</span>
+                                        <span class="skill-badge bg-blue-100 text-blue-700">用药调整</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-6 border-l-4 border-red-500">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div>
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <span class="skill-badge bg-red-100 text-red-700">失败案例</span>
+                                                <span class="text-xs text-gray-500">2025-01-15</span>
+                                            </div>
+                                            <h3 class="font-semibold text-gray-800 mb-2">慢性病随访失败案例：未充分评估肾功能</h3>
+                                            <p class="text-sm text-gray-600 mb-3">在调整二甲双胍剂量时，未充分评估患者肾功能（eGFR 65 ml/min），建议将剂量从500mg bid增至1000mg bid。患者服药后出现恶心、乏力，复查eGFR降至58 ml/min，后经医生调整方案。</p>
+                                        </div>
+                                        <i data-lucide="alert-circle" class="w-6 h-6 text-red-500 flex-shrink-0"></i>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-3 text-sm">
+                                        <p class="font-medium mb-2">【失败可学习】反思总结：</p>
+                                        <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                            <li>必须在调整二甲双胍剂量前检查eGFR，eGFR &lt;60 ml/min时应减量或停用</li>
+                                            <li>对于eGFR在60-90 ml/min之间的患者，应谨慎增加剂量，建议先增至750mg bid</li>
+                                            <li>需要加强肾功能监测的频率，特别是调整用药后的1-2周内</li>
+                                            <li>系统已更新：所有二甲双胍剂量调整建议必须绑定eGFR检查结果</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-red-100 text-red-700">需改进</span>
+                                        <span class="skill-badge bg-orange-100 text-orange-700">肾功能评估</span>
+                                        <span class="skill-badge bg-purple-100 text-purple-700">用药安全</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl p-6 border-l-4 border-blue-500">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div>
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <span class="skill-badge bg-blue-100 text-blue-700">学习记录</span>
+                                                <span class="text-xs text-gray-500">2025-01-20</span>
+                                            </div>
+                                            <h3 class="font-semibold text-gray-800 mb-2">HbA1c目标评估技能优化</h3>
+                                            <p class="text-sm text-gray-600 mb-3">基于500+慢性病随访数据验证，优化了HbA1c目标个性化推荐算法，准确率提升至96.8%，低血糖风险预测准确率提升至94.2%。</p>
+                                        </div>
+                                        <i data-lucide="trending-up" class="w-6 h-6 text-blue-500 flex-shrink-0"></i>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-3 text-sm">
+                                        <p class="font-medium mb-2">改进措施：</p>
+                                        <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                            <li>增加了年龄分层的权重调整（65-75岁患者目标放宽至&lt;7.5%）</li>
+                                            <li>整合了低血糖史、认知功能等因素，更精准评估低血糖风险</li>
+                                            <li>优化了合并症（如CKD、心血管疾病）对目标值的影响权重</li>
+                                            <li>增加了患者偏好和依从性的考虑因素</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-green-100 text-green-700">技能优化</span>
+                                        <span class="skill-badge bg-blue-100 text-blue-700">持续学习</span>
+                                        <span class="skill-badge bg-purple-100 text-purple-700">个性化推荐</span>
+                                    </div>
+                                </div>
+
+                                <div class="bg-gradient-to-r from-yellow-50 to-amber-50 rounded-xl p-6 border-l-4 border-yellow-500">
+                                    <div class="flex items-start justify-between mb-3">
+                                        <div>
+                                            <div class="flex items-center gap-2 mb-2">
+                                                <span class="skill-badge bg-yellow-100 text-yellow-700">学习记录</span>
+                                                <span class="text-xs text-gray-500">2025-01-25</span>
+                                            </div>
+                                            <h3 class="font-semibold text-gray-800 mb-2">eGFR计算技能与CKD分期优化</h3>
+                                            <p class="text-sm text-gray-600 mb-3">基于300+糖尿病肾病案例，优化了eGFR计算算法，特别是对老年女性患者的计算准确性，并改进了CKD分期的边界判断逻辑。</p>
+                                        </div>
+                                        <i data-lucide="trending-up" class="w-6 h-6 text-yellow-500 flex-shrink-0"></i>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-3 text-sm">
+                                        <p class="font-medium mb-2">改进措施：</p>
+                                        <ul class="list-disc list-inside space-y-1 text-gray-600">
+                                            <li>更新了CKD-EPI公式的种族系数，适配亚洲人群</li>
+                                            <li>优化了G2期（60-89 ml/min）与G3a期（45-59 ml/min）的边界判断</li>
+                                            <li>增加了尿蛋白信息的整合，提高分期准确性</li>
+                                            <li>改进了与用药建议的联动逻辑（如二甲双胍使用限制）</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mt-3 flex flex-wrap gap-2">
+                                        <span class="skill-badge bg-green-100 text-green-700">算法优化</span>
+                                        <span class="skill-badge bg-yellow-100 text-yellow-700">CKD分期</span>
+                                        <span class="skill-badge bg-blue-100 text-blue-700">持续学习</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化Lucide图标
+        lucide.createIcons();
+
+        // 视图切换
+        function switchToBackend() {
+            document.getElementById('frontend-view').classList.add('hidden');
+            document.getElementById('backend-view').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function switchToFrontend() {
+            document.getElementById('backend-view').classList.add('hidden');
+            document.getElementById('frontend-view').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // 后台侧边栏导航切换
+        function showSection(sectionId) {
+            // 隐藏所有内容区域
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // 显示选中的内容区域
+            document.getElementById(`section-${sectionId}`).classList.remove('hidden');
+
+            // 更新侧边栏激活状态
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            lucide.createIcons();
+        }
+
+        // API配置
+        const API_BASE = 'http://localhost:8001/api';  // 使用8001端口避免冲突
+        const currentPatient = { id: 'MR202501234' }; // 当前患者ID
+
+        // 聊天功能（连接后端API）
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chat-messages');
+            
+            // 添加用户消息
+            const userMessage = document.createElement('div');
+            userMessage.className = 'chat-message';
+            userMessage.innerHTML = `
+                <div class="flex items-start gap-3 justify-end">
+                    <div class="flex-1 text-right">
+                        <div class="bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-2xl rounded-tr-none p-4 inline-block">
+                            <p>${message}</p>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="user" class="w-4 h-4 text-white"></i>
+                    </div>
+                </div>
+            `;
+            messagesContainer.appendChild(userMessage);
+
+            // 清空输入框
+            input.value = '';
+
+            // 显示加载状态
+            const loadingMessage = document.createElement('div');
+            loadingMessage.className = 'chat-message';
+            loadingMessage.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="bot" class="w-4 h-4 text-indigo-600"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="bg-indigo-50 rounded-2xl rounded-tl-none p-4">
+                            <p class="text-gray-800">正在分析您的情况，请稍候...</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            messagesContainer.appendChild(loadingMessage);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            lucide.createIcons();
+
+            try {
+                // 调用后端API
+                const response = await fetch(`${API_BASE}/chat/message`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        patient_id: currentPatient.id
+                    })
+                });
+
+                const data = await response.json();
+                
+                // 移除加载消息
+                loadingMessage.remove();
+
+                // 显示AI回复
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'chat-message';
+                
+                // 构建技能标签
+                let skillBadges = '';
+                if (data.skills_invoked && data.skills_invoked.length > 0) {
+                    skillBadges = data.skills_invoked.map(skill => 
+                        `<span class="skill-badge bg-purple-100 text-purple-700">
+                            <i data-lucide="zap" class="w-3 h-3"></i>
+                            ${skill.skill_id.replace('skill-', '').replace(/-/g, ' ')}
+                        </span>`
+                    ).join('');
+                }
+
+                aiMessage.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="bot" class="w-4 h-4 text-indigo-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-indigo-50 rounded-2xl rounded-tl-none p-4">
+                                <p class="text-gray-800">${data.message}</p>
+                                ${data.task_decomposition && data.task_decomposition.length > 0 ? `
+                                    <div class="mt-3 bg-white rounded-lg p-3 space-y-2 text-sm">
+                                        ${data.task_decomposition.map((task, idx) => 
+                                            `<div class="flex items-center gap-2">
+                                                <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                                                <span>${idx + 1}. ${task}</span>
+                                            </div>`
+                                        ).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                            ${skillBadges ? `<div class="mt-2 flex flex-wrap gap-2">${skillBadges}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+                messagesContainer.appendChild(aiMessage);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                lucide.createIcons();
+            } catch (error) {
+                // 移除加载消息
+                loadingMessage.remove();
+                
+                // 显示错误消息
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'chat-message';
+                errorMessage.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="alert-circle" class="w-4 h-4 text-red-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-red-50 rounded-2xl rounded-tl-none p-4">
+                                <p class="text-red-800">连接后端API失败，请确保后端服务正在运行（http://localhost:8000）</p>
+                                <p class="text-red-600 text-sm mt-2">错误: ${error.message}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.appendChild(errorMessage);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                lucide.createIcons();
+            }
+        }
+
+        // 显示技能调用结果
+        function displaySkillResults(skills) {
+            skills.forEach(skill => {
+                console.log(`技能 ${skill.skill_id} 执行结果:`, skill.output);
+            });
+        }
+
+        // 回车发送消息
+        document.getElementById('chat-input')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // 折叠/展开功能
+        function toggleCollapse(id) {
+            const summary = document.getElementById(`summary-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            // 特殊处理AI聊天区域（有多个内容区域）
+            if (id === 'ai-chat') {
+                const messagesContent = document.getElementById('content-ai-chat-messages');
+                const inputContent = document.getElementById('content-ai-chat-input');
+                
+                if (!messagesContent || !inputContent) return;
+                
+                const isCollapsed = messagesContent.classList.contains('collapsed');
+                
+                if (isCollapsed) {
+                    // 展开
+                    messagesContent.classList.remove('collapsed');
+                    messagesContent.classList.add('expanded');
+                    inputContent.classList.remove('collapsed');
+                    inputContent.classList.add('expanded');
+                    if (summary) summary.classList.add('hidden');
+                    if (icon) icon.classList.remove('rotated');
+                } else {
+                    // 折叠
+                    messagesContent.classList.remove('expanded');
+                    messagesContent.classList.add('collapsed');
+                    inputContent.classList.remove('expanded');
+                    inputContent.classList.add('collapsed');
+                    if (summary) summary.classList.remove('hidden');
+                    if (icon) icon.classList.add('rotated');
+                }
+            } else {
+                // 普通折叠区域
+                const content = document.getElementById(`content-${id}`);
+                if (!content) return;
+                
+                const isCollapsed = content.classList.contains('collapsed');
+                
+                if (isCollapsed) {
+                    // 展开
+                    content.classList.remove('collapsed');
+                    content.classList.add('expanded');
+                    if (summary) summary.classList.add('hidden');
+                    if (icon) icon.classList.remove('rotated');
+                } else {
+                    // 折叠
+                    content.classList.remove('expanded');
+                    content.classList.add('collapsed');
+                    if (summary) summary.classList.remove('hidden');
+                    if (icon) icon.classList.add('rotated');
+                }
+            }
+            
+            // 重新初始化图标
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

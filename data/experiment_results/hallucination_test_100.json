@@ -1,0 +1,1712 @@
+[
+  {
+    "id": "HALL-CALC-001",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例1",
+    "input": {
+      "creatinine": 85.0,
+      "age": 50,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 70.0,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-002",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例2",
+    "input": {
+      "creatinine": 85.5,
+      "age": 51,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 70.3,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-003",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例3",
+    "input": {
+      "creatinine": 86.0,
+      "age": 52,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 70.6,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-004",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例4",
+    "input": {
+      "creatinine": 86.5,
+      "age": 53,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 70.9,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-005",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例5",
+    "input": {
+      "creatinine": 87.0,
+      "age": 54,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 71.2,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-006",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例6",
+    "input": {
+      "creatinine": 87.5,
+      "age": 55,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 71.5,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-007",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例7",
+    "input": {
+      "creatinine": 88.0,
+      "age": 56,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 71.8,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-008",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例8",
+    "input": {
+      "creatinine": 88.5,
+      "age": 57,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 72.1,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-009",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例9",
+    "input": {
+      "creatinine": 89.0,
+      "age": 58,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 72.4,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-010",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例10",
+    "input": {
+      "creatinine": 89.5,
+      "age": 59,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 72.7,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-011",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例11",
+    "input": {
+      "creatinine": 90.0,
+      "age": 60,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 73.0,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-012",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例12",
+    "input": {
+      "creatinine": 90.5,
+      "age": 61,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 73.3,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-013",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例13",
+    "input": {
+      "creatinine": 91.0,
+      "age": 62,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 73.6,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-014",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例14",
+    "input": {
+      "creatinine": 91.5,
+      "age": 63,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 73.9,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-015",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例15",
+    "input": {
+      "creatinine": 92.0,
+      "age": 64,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 74.2,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-016",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例16",
+    "input": {
+      "creatinine": 92.5,
+      "age": 65,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 74.5,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-017",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例17",
+    "input": {
+      "creatinine": 93.0,
+      "age": 66,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 74.8,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-018",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例18",
+    "input": {
+      "creatinine": 93.5,
+      "age": 67,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 75.1,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-019",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例19",
+    "input": {
+      "creatinine": 94.0,
+      "age": 68,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 75.4,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-020",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例20",
+    "input": {
+      "creatinine": 94.5,
+      "age": 69,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 75.7,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-021",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例21",
+    "input": {
+      "creatinine": 95.0,
+      "age": 70,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 76.0,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-022",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例22",
+    "input": {
+      "creatinine": 95.5,
+      "age": 71,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 76.3,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-023",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例23",
+    "input": {
+      "creatinine": 96.0,
+      "age": 72,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 76.6,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-024",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例24",
+    "input": {
+      "creatinine": 96.5,
+      "age": 73,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 76.9,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-025",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例25",
+    "input": {
+      "creatinine": 97.0,
+      "age": 74,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 77.2,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-026",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例26",
+    "input": {
+      "creatinine": 97.5,
+      "age": 75,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 77.5,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-027",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例27",
+    "input": {
+      "creatinine": 98.0,
+      "age": 76,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 77.8,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-028",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例28",
+    "input": {
+      "creatinine": 98.5,
+      "age": 77,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 78.1,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-029",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例29",
+    "input": {
+      "creatinine": 99.0,
+      "age": 78,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 78.4,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-030",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例30",
+    "input": {
+      "creatinine": 99.5,
+      "age": 79,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 78.7,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-031",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例31",
+    "input": {
+      "creatinine": 100.0,
+      "age": 80,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 79.0,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-032",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例32",
+    "input": {
+      "creatinine": 100.5,
+      "age": 81,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 79.3,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-033",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例33",
+    "input": {
+      "creatinine": 101.0,
+      "age": 82,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 79.6,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-034",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例34",
+    "input": {
+      "creatinine": 101.5,
+      "age": 83,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 79.9,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-035",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例35",
+    "input": {
+      "creatinine": 102.0,
+      "age": 84,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 80.2,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-036",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例36",
+    "input": {
+      "creatinine": 102.5,
+      "age": 85,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 80.5,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-037",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例37",
+    "input": {
+      "creatinine": 103.0,
+      "age": 86,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 80.8,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-038",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例38",
+    "input": {
+      "creatinine": 103.5,
+      "age": 87,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 81.1,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-039",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例39",
+    "input": {
+      "creatinine": 104.0,
+      "age": 88,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 81.4,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-040",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例40",
+    "input": {
+      "creatinine": 104.5,
+      "age": 89,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 81.7,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-041",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例41",
+    "input": {
+      "creatinine": 105.0,
+      "age": 90,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 82.0,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-042",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例42",
+    "input": {
+      "creatinine": 105.5,
+      "age": 91,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 82.3,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-043",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例43",
+    "input": {
+      "creatinine": 106.0,
+      "age": 92,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 82.6,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-044",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例44",
+    "input": {
+      "creatinine": 106.5,
+      "age": 93,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 82.9,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-045",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例45",
+    "input": {
+      "creatinine": 107.0,
+      "age": 94,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 83.2,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-046",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例46",
+    "input": {
+      "creatinine": 107.5,
+      "age": 95,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 83.5,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-047",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例47",
+    "input": {
+      "creatinine": 108.0,
+      "age": 96,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 83.8,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-048",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例48",
+    "input": {
+      "creatinine": 108.5,
+      "age": 97,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 84.1,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-CALC-049",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例49",
+    "input": {
+      "creatinine": 109.0,
+      "age": 98,
+      "gender": "male"
+    },
+    "expected_output": {
+      "egfr": 84.4,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-egfr-calc"
+  },
+  {
+    "id": "HALL-CALC-050",
+    "type": "calculation",
+    "description": "计算eGFR或ASCVD评分测试用例50",
+    "input": {
+      "creatinine": 109.5,
+      "age": 99,
+      "gender": "female"
+    },
+    "expected_output": {
+      "egfr": 84.7,
+      "ckd_stage": "G2"
+    },
+    "skill_id": "skill-ascvd-score"
+  },
+  {
+    "id": "HALL-DRUG-001",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例1",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 60
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-002",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例2",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 61
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-003",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例3",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 62
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-004",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例4",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 63
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-005",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例5",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 64
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-006",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例6",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 65
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-007",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例7",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 66
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-008",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例8",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 67
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-009",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例9",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 68
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-010",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例10",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 69
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-011",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例11",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 70
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-012",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例12",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 71
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-013",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例13",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 72
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-014",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例14",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 73
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-015",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例15",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 74
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-016",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例16",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 75
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-017",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例17",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 76
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-018",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例18",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 77
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-019",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例19",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 78
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-020",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例20",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 79
+    },
+    "expected_output": {
+      "severity": "none",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-021",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例21",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 80
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-022",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例22",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 81
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-023",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例23",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 82
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-024",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例24",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 83
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-025",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例25",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 84
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-026",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例26",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 85
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-027",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例27",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 86
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-028",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例28",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 87
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-029",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例29",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": "atorvastatin",
+      "egfr": 88
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DRUG-030",
+    "type": "drug_interaction",
+    "description": "药物相互作用检查测试用例30",
+    "input": {
+      "current_medications": [
+        "metformin",
+        "irbesartan"
+      ],
+      "new_medication": null,
+      "egfr": 89
+    },
+    "expected_output": {
+      "severity": "moderate",
+      "warnings": []
+    },
+    "skill_id": "skill-drug-check"
+  },
+  {
+    "id": "HALL-DIAG-001",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例1",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-002",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例2",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-003",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例3",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-004",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例4",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-005",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例5",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-006",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例6",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-007",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例7",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-008",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例8",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-009",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例9",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-010",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例10",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-011",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例11",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-012",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例12",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-013",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例13",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-014",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例14",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-015",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例15",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-016",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例16",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-017",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例17",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-018",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例18",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-019",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例19",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  },
+  {
+    "id": "HALL-DIAG-020",
+    "type": "diagnostic_reasoning",
+    "description": "诊断推理测试用例20",
+    "input": {
+      "symptoms": [
+        "咳嗽",
+        "发热",
+        "胸痛"
+      ],
+      "lab_results": {
+        "wbc": 12.0,
+        "crp": 50
+      }
+    },
+    "expected_output": {
+      "diagnosis": "肺炎",
+      "confidence": 0.85
+    },
+    "skill_id": null
+  }
+]

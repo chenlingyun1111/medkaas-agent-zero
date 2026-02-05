@@ -1,0 +1,3202 @@
+[
+  {
+    "id": "VP0001",
+    "name": "王丽",
+    "age": 37,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 56.9,
+      "total_cholesterol": 5.98,
+      "hdl_cholesterol": 1.52,
+      "fasting_glucose": 8.37,
+      "hba1c": 7.2
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 96,
+      "heart_rate": 75,
+      "bmi": 26.3
+    },
+    "diabetes_duration": 5,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0002",
+    "name": "刘伟",
+    "age": 44,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 96.9,
+      "total_cholesterol": 5.6,
+      "hdl_cholesterol": 1.75,
+      "fasting_glucose": 8.68,
+      "hba1c": 8.7
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 130,
+      "diastolic_bp": 92,
+      "heart_rate": 79,
+      "bmi": 26.1
+    },
+    "diabetes_duration": 16,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0003",
+    "name": "吴丽",
+    "age": 73,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 80.7,
+      "total_cholesterol": 4.14,
+      "hdl_cholesterol": 0.98,
+      "fasting_glucose": 7.81,
+      "hba1c": 7.4
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 142,
+      "diastolic_bp": 76,
+      "heart_rate": 70,
+      "bmi": 25.5
+    },
+    "diabetes_duration": 2,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0004",
+    "name": "陈平",
+    "age": 59,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 67.5,
+      "total_cholesterol": 5.19,
+      "hdl_cholesterol": 1.24,
+      "fasting_glucose": 7.77,
+      "hba1c": 7.2
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 130,
+      "diastolic_bp": 77,
+      "heart_rate": 62,
+      "bmi": 28.4
+    },
+    "diabetes_duration": 19,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0005",
+    "name": "刘涛",
+    "age": 62,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 106.7,
+      "total_cholesterol": 5.34,
+      "hdl_cholesterol": 1.43,
+      "fasting_glucose": 8.43,
+      "hba1c": 8.7
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 123,
+      "diastolic_bp": 96,
+      "heart_rate": 76,
+      "bmi": 27.1
+    },
+    "diabetes_duration": 4,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0006",
+    "name": "李芳",
+    "age": 43,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 112.7,
+      "total_cholesterol": 4.7,
+      "hdl_cholesterol": 1.05,
+      "fasting_glucose": 7.82,
+      "hba1c": 8.2
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 160,
+      "diastolic_bp": 75,
+      "heart_rate": 63,
+      "bmi": 29.6
+    },
+    "diabetes_duration": 11,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0007",
+    "name": "黄静",
+    "age": 80,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 120.2,
+      "total_cholesterol": 4.41,
+      "hdl_cholesterol": 1.01,
+      "fasting_glucose": 7.86,
+      "hba1c": 8.2
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 135,
+      "diastolic_bp": 85,
+      "heart_rate": 97,
+      "bmi": 25.1
+    },
+    "diabetes_duration": 16,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0008",
+    "name": "陈洋",
+    "age": 67,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 109.6,
+      "total_cholesterol": 5.33,
+      "hdl_cholesterol": 1.14,
+      "fasting_glucose": 8.62,
+      "hba1c": 7.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 149,
+      "diastolic_bp": 77,
+      "heart_rate": 97,
+      "bmi": 23.3
+    },
+    "diabetes_duration": 18,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0009",
+    "name": "黄超",
+    "age": 63,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 92.2,
+      "total_cholesterol": 5.71,
+      "hdl_cholesterol": 1.04,
+      "fasting_glucose": 6.9,
+      "hba1c": 6.9
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 84,
+      "heart_rate": 70,
+      "bmi": 27.9
+    },
+    "diabetes_duration": 20,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0010",
+    "name": "张秀",
+    "age": 71,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 98.7,
+      "total_cholesterol": 5.98,
+      "hdl_cholesterol": 1.77,
+      "fasting_glucose": 7.02,
+      "hba1c": 6.8
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 125,
+      "diastolic_bp": 85,
+      "heart_rate": 92,
+      "bmi": 24.0
+    },
+    "diabetes_duration": 3,
+    "has_cvd": true,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0011",
+    "name": "杨娟",
+    "age": 55,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 110.3,
+      "total_cholesterol": 6.18,
+      "hdl_cholesterol": 1.21,
+      "fasting_glucose": 7.51,
+      "hba1c": 7.5
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 124,
+      "diastolic_bp": 75,
+      "heart_rate": 85,
+      "bmi": 23.5
+    },
+    "diabetes_duration": 10,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0012",
+    "name": "陈强",
+    "age": 58,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 92.8,
+      "total_cholesterol": 6.45,
+      "hdl_cholesterol": 1.26,
+      "fasting_glucose": 7.22,
+      "hba1c": 6.6
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 152,
+      "diastolic_bp": 94,
+      "heart_rate": 92,
+      "bmi": 29.9
+    },
+    "diabetes_duration": 18,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0013",
+    "name": "刘强",
+    "age": 66,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 123.0,
+      "total_cholesterol": 5.73,
+      "hdl_cholesterol": 1.46,
+      "fasting_glucose": 8.4,
+      "hba1c": 7.1
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 151,
+      "diastolic_bp": 89,
+      "heart_rate": 70,
+      "bmi": 24.6
+    },
+    "diabetes_duration": 8,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0014",
+    "name": "李勇",
+    "age": 69,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 115.0,
+      "total_cholesterol": 5.1,
+      "hdl_cholesterol": 1.76,
+      "fasting_glucose": 7.28,
+      "hba1c": 8.1
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 136,
+      "diastolic_bp": 76,
+      "heart_rate": 69,
+      "bmi": 28.0
+    },
+    "diabetes_duration": 18,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0015",
+    "name": "张娟",
+    "age": 62,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 79.5,
+      "total_cholesterol": 6.02,
+      "hdl_cholesterol": 1.97,
+      "fasting_glucose": 8.54,
+      "hba1c": 7.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 158,
+      "diastolic_bp": 82,
+      "heart_rate": 92,
+      "bmi": 24.7
+    },
+    "diabetes_duration": 16,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0016",
+    "name": "张娟",
+    "age": 36,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 85.9,
+      "total_cholesterol": 4.58,
+      "hdl_cholesterol": 0.96,
+      "fasting_glucose": 8.68,
+      "hba1c": 8.3
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 125,
+      "diastolic_bp": 71,
+      "heart_rate": 81,
+      "bmi": 24.7
+    },
+    "diabetes_duration": 15,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0017",
+    "name": "吴杰",
+    "age": 39,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 69.5,
+      "total_cholesterol": 5.26,
+      "hdl_cholesterol": 1.5,
+      "fasting_glucose": 7.32,
+      "hba1c": 8.4
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 128,
+      "diastolic_bp": 90,
+      "heart_rate": 79,
+      "bmi": 29.6
+    },
+    "diabetes_duration": 7,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0018",
+    "name": "张艳",
+    "age": 72,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 92.4,
+      "total_cholesterol": 4.54,
+      "hdl_cholesterol": 0.91,
+      "fasting_glucose": 6.76,
+      "hba1c": 7.7
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 138,
+      "diastolic_bp": 73,
+      "heart_rate": 81,
+      "bmi": 25.5
+    },
+    "diabetes_duration": 14,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0019",
+    "name": "陈霞",
+    "age": 39,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 82.5,
+      "total_cholesterol": 4.18,
+      "hdl_cholesterol": 1.22,
+      "fasting_glucose": 8.39,
+      "hba1c": 8.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 99,
+      "heart_rate": 94,
+      "bmi": 22.0
+    },
+    "diabetes_duration": 1,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0020",
+    "name": "周明",
+    "age": 50,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 107.3,
+      "total_cholesterol": 6.34,
+      "hdl_cholesterol": 1.46,
+      "fasting_glucose": 8.05,
+      "hba1c": 8.5
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 130,
+      "diastolic_bp": 94,
+      "heart_rate": 67,
+      "bmi": 24.8
+    },
+    "diabetes_duration": 1,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0021",
+    "name": "吴霞",
+    "age": 49,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 119.2,
+      "total_cholesterol": 6.28,
+      "hdl_cholesterol": 1.68,
+      "fasting_glucose": 6.93,
+      "hba1c": 7.9
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 136,
+      "diastolic_bp": 89,
+      "heart_rate": 61,
+      "bmi": 28.8
+    },
+    "diabetes_duration": 19,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0022",
+    "name": "赵芳",
+    "age": 73,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 92.4,
+      "total_cholesterol": 4.94,
+      "hdl_cholesterol": 1.16,
+      "fasting_glucose": 8.14,
+      "hba1c": 7.4
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 133,
+      "diastolic_bp": 85,
+      "heart_rate": 80,
+      "bmi": 28.6
+    },
+    "diabetes_duration": 10,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0023",
+    "name": "赵洋",
+    "age": 49,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 72.4,
+      "total_cholesterol": 6.41,
+      "hdl_cholesterol": 1.19,
+      "fasting_glucose": 7.91,
+      "hba1c": 8.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 137,
+      "diastolic_bp": 99,
+      "heart_rate": 85,
+      "bmi": 28.8
+    },
+    "diabetes_duration": 15,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0024",
+    "name": "陈强",
+    "age": 38,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 78.5,
+      "total_cholesterol": 5.38,
+      "hdl_cholesterol": 1.73,
+      "fasting_glucose": 8.68,
+      "hba1c": 6.9
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 155,
+      "diastolic_bp": 84,
+      "heart_rate": 93,
+      "bmi": 29.6
+    },
+    "diabetes_duration": 10,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0025",
+    "name": "李丽",
+    "age": 40,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 73.0,
+      "total_cholesterol": 5.13,
+      "hdl_cholesterol": 1.8,
+      "fasting_glucose": 7.72,
+      "hba1c": 7.5
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 158,
+      "diastolic_bp": 70,
+      "heart_rate": 92,
+      "bmi": 23.9
+    },
+    "diabetes_duration": 8,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0026",
+    "name": "周娟",
+    "age": 56,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 68.5,
+      "total_cholesterol": 6.32,
+      "hdl_cholesterol": 1.47,
+      "fasting_glucose": 7.36,
+      "hba1c": 8.9
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 134,
+      "diastolic_bp": 95,
+      "heart_rate": 78,
+      "bmi": 26.6
+    },
+    "diabetes_duration": 10,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0027",
+    "name": "王明",
+    "age": 51,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 69.7,
+      "total_cholesterol": 4.53,
+      "hdl_cholesterol": 1.31,
+      "fasting_glucose": 8.8,
+      "hba1c": 6.9
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 148,
+      "diastolic_bp": 94,
+      "heart_rate": 65,
+      "bmi": 25.5
+    },
+    "diabetes_duration": 3,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0028",
+    "name": "陈秀",
+    "age": 69,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 111.6,
+      "total_cholesterol": 4.98,
+      "hdl_cholesterol": 1.2,
+      "fasting_glucose": 7.91,
+      "hba1c": 7.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 151,
+      "diastolic_bp": 95,
+      "heart_rate": 98,
+      "bmi": 23.0
+    },
+    "diabetes_duration": 5,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0029",
+    "name": "李平",
+    "age": 40,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 61.2,
+      "total_cholesterol": 4.53,
+      "hdl_cholesterol": 1.06,
+      "fasting_glucose": 8.89,
+      "hba1c": 7.2
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 155,
+      "diastolic_bp": 100,
+      "heart_rate": 75,
+      "bmi": 27.2
+    },
+    "diabetes_duration": 16,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0030",
+    "name": "赵勇",
+    "age": 79,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 89.5,
+      "total_cholesterol": 6.34,
+      "hdl_cholesterol": 1.54,
+      "fasting_glucose": 8.44,
+      "hba1c": 7.3
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 155,
+      "diastolic_bp": 95,
+      "heart_rate": 70,
+      "bmi": 27.9
+    },
+    "diabetes_duration": 16,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0031",
+    "name": "李强",
+    "age": 63,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 79.7,
+      "total_cholesterol": 5.94,
+      "hdl_cholesterol": 1.03,
+      "fasting_glucose": 7.44,
+      "hba1c": 7.0
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 155,
+      "diastolic_bp": 94,
+      "heart_rate": 63,
+      "bmi": 23.2
+    },
+    "diabetes_duration": 14,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0032",
+    "name": "赵秀",
+    "age": 73,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 92.8,
+      "total_cholesterol": 4.14,
+      "hdl_cholesterol": 1.82,
+      "fasting_glucose": 7.58,
+      "hba1c": 6.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 141,
+      "diastolic_bp": 75,
+      "heart_rate": 86,
+      "bmi": 22.4
+    },
+    "diabetes_duration": 11,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0033",
+    "name": "王敏",
+    "age": 52,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 111.0,
+      "total_cholesterol": 6.28,
+      "hdl_cholesterol": 0.94,
+      "fasting_glucose": 6.54,
+      "hba1c": 7.5
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 124,
+      "diastolic_bp": 93,
+      "heart_rate": 60,
+      "bmi": 29.9
+    },
+    "diabetes_duration": 8,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0034",
+    "name": "赵静",
+    "age": 49,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 112.0,
+      "total_cholesterol": 6.09,
+      "hdl_cholesterol": 0.98,
+      "fasting_glucose": 8.51,
+      "hba1c": 6.5
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 123,
+      "diastolic_bp": 74,
+      "heart_rate": 78,
+      "bmi": 26.9
+    },
+    "diabetes_duration": 17,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0035",
+    "name": "杨涛",
+    "age": 40,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 76.2,
+      "total_cholesterol": 5.34,
+      "hdl_cholesterol": 1.7,
+      "fasting_glucose": 6.97,
+      "hba1c": 7.9
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 130,
+      "diastolic_bp": 83,
+      "heart_rate": 79,
+      "bmi": 22.0
+    },
+    "diabetes_duration": 16,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0036",
+    "name": "张军",
+    "age": 42,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 93.1,
+      "total_cholesterol": 6.3,
+      "hdl_cholesterol": 1.98,
+      "fasting_glucose": 7.97,
+      "hba1c": 6.7
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 137,
+      "diastolic_bp": 94,
+      "heart_rate": 81,
+      "bmi": 29.0
+    },
+    "diabetes_duration": 5,
+    "has_cvd": true,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0037",
+    "name": "张艳",
+    "age": 67,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 113.4,
+      "total_cholesterol": 6.28,
+      "hdl_cholesterol": 1.43,
+      "fasting_glucose": 6.99,
+      "hba1c": 7.2
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 122,
+      "diastolic_bp": 80,
+      "heart_rate": 75,
+      "bmi": 22.6
+    },
+    "diabetes_duration": 6,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0038",
+    "name": "吴芳",
+    "age": 79,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 87.6,
+      "total_cholesterol": 5.92,
+      "hdl_cholesterol": 1.93,
+      "fasting_glucose": 7.78,
+      "hba1c": 8.2
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 150,
+      "diastolic_bp": 89,
+      "heart_rate": 97,
+      "bmi": 27.5
+    },
+    "diabetes_duration": 16,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0039",
+    "name": "杨敏",
+    "age": 67,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 70.4,
+      "total_cholesterol": 4.39,
+      "hdl_cholesterol": 1.57,
+      "fasting_glucose": 7.24,
+      "hba1c": 8.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 143,
+      "diastolic_bp": 86,
+      "heart_rate": 79,
+      "bmi": 27.8
+    },
+    "diabetes_duration": 1,
+    "has_cvd": true,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0040",
+    "name": "赵芳",
+    "age": 80,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 76.4,
+      "total_cholesterol": 5.15,
+      "hdl_cholesterol": 1.93,
+      "fasting_glucose": 6.89,
+      "hba1c": 8.1
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 120,
+      "diastolic_bp": 98,
+      "heart_rate": 85,
+      "bmi": 27.8
+    },
+    "diabetes_duration": 18,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0041",
+    "name": "杨明",
+    "age": 52,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 80.1,
+      "total_cholesterol": 6.28,
+      "hdl_cholesterol": 1.87,
+      "fasting_glucose": 7.8,
+      "hba1c": 7.9
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 98,
+      "heart_rate": 100,
+      "bmi": 23.2
+    },
+    "diabetes_duration": 9,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0042",
+    "name": "王娟",
+    "age": 77,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 97.7,
+      "total_cholesterol": 5.81,
+      "hdl_cholesterol": 0.92,
+      "fasting_glucose": 7.38,
+      "hba1c": 6.7
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 120,
+      "diastolic_bp": 85,
+      "heart_rate": 68,
+      "bmi": 25.2
+    },
+    "diabetes_duration": 9,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0043",
+    "name": "吴洋",
+    "age": 55,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 113.9,
+      "total_cholesterol": 5.64,
+      "hdl_cholesterol": 1.24,
+      "fasting_glucose": 8.74,
+      "hba1c": 7.3
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 71,
+      "heart_rate": 60,
+      "bmi": 24.9
+    },
+    "diabetes_duration": 13,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0044",
+    "name": "陈艳",
+    "age": 42,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 102.4,
+      "total_cholesterol": 5.67,
+      "hdl_cholesterol": 1.36,
+      "fasting_glucose": 6.62,
+      "hba1c": 7.9
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 80,
+      "heart_rate": 74,
+      "bmi": 22.7
+    },
+    "diabetes_duration": 19,
+    "has_cvd": true,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0045",
+    "name": "杨艳",
+    "age": 41,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 87.0,
+      "total_cholesterol": 4.56,
+      "hdl_cholesterol": 1.31,
+      "fasting_glucose": 7.82,
+      "hba1c": 7.2
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 137,
+      "diastolic_bp": 97,
+      "heart_rate": 86,
+      "bmi": 29.4
+    },
+    "diabetes_duration": 8,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0046",
+    "name": "黄洋",
+    "age": 37,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 67.7,
+      "total_cholesterol": 5.31,
+      "hdl_cholesterol": 1.81,
+      "fasting_glucose": 7.09,
+      "hba1c": 7.7
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 124,
+      "diastolic_bp": 98,
+      "heart_rate": 81,
+      "bmi": 27.7
+    },
+    "diabetes_duration": 1,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0047",
+    "name": "吴芳",
+    "age": 41,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 56.0,
+      "total_cholesterol": 6.45,
+      "hdl_cholesterol": 1.8,
+      "fasting_glucose": 8.51,
+      "hba1c": 7.9
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 126,
+      "diastolic_bp": 97,
+      "heart_rate": 60,
+      "bmi": 23.4
+    },
+    "diabetes_duration": 6,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0048",
+    "name": "赵勇",
+    "age": 36,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 77.0,
+      "total_cholesterol": 5.32,
+      "hdl_cholesterol": 1.63,
+      "fasting_glucose": 8.88,
+      "hba1c": 6.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 159,
+      "diastolic_bp": 77,
+      "heart_rate": 83,
+      "bmi": 26.1
+    },
+    "diabetes_duration": 11,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0049",
+    "name": "刘强",
+    "age": 65,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 81.1,
+      "total_cholesterol": 6.48,
+      "hdl_cholesterol": 1.8,
+      "fasting_glucose": 6.88,
+      "hba1c": 8.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 122,
+      "diastolic_bp": 91,
+      "heart_rate": 84,
+      "bmi": 24.3
+    },
+    "diabetes_duration": 6,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0050",
+    "name": "周敏",
+    "age": 54,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 111.7,
+      "total_cholesterol": 6.02,
+      "hdl_cholesterol": 1.07,
+      "fasting_glucose": 8.34,
+      "hba1c": 6.7
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 134,
+      "diastolic_bp": 94,
+      "heart_rate": 67,
+      "bmi": 26.9
+    },
+    "diabetes_duration": 7,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0051",
+    "name": "刘强",
+    "age": 78,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 120.1,
+      "total_cholesterol": 6.31,
+      "hdl_cholesterol": 1.1,
+      "fasting_glucose": 7.4,
+      "hba1c": 8.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 140,
+      "diastolic_bp": 94,
+      "heart_rate": 71,
+      "bmi": 30.0
+    },
+    "diabetes_duration": 3,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0052",
+    "name": "李娟",
+    "age": 63,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 105.0,
+      "total_cholesterol": 4.43,
+      "hdl_cholesterol": 2.0,
+      "fasting_glucose": 6.67,
+      "hba1c": 6.7
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 139,
+      "diastolic_bp": 87,
+      "heart_rate": 92,
+      "bmi": 23.3
+    },
+    "diabetes_duration": 7,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0053",
+    "name": "王芳",
+    "age": 65,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 103.3,
+      "total_cholesterol": 4.69,
+      "hdl_cholesterol": 0.94,
+      "fasting_glucose": 7.86,
+      "hba1c": 6.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 154,
+      "diastolic_bp": 96,
+      "heart_rate": 99,
+      "bmi": 28.2
+    },
+    "diabetes_duration": 2,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0054",
+    "name": "李敏",
+    "age": 46,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 112.1,
+      "total_cholesterol": 4.72,
+      "hdl_cholesterol": 1.89,
+      "fasting_glucose": 7.89,
+      "hba1c": 8.2
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 157,
+      "diastolic_bp": 92,
+      "heart_rate": 83,
+      "bmi": 25.4
+    },
+    "diabetes_duration": 17,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0055",
+    "name": "王秀",
+    "age": 77,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 102.1,
+      "total_cholesterol": 5.73,
+      "hdl_cholesterol": 1.66,
+      "fasting_glucose": 8.36,
+      "hba1c": 6.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 147,
+      "diastolic_bp": 82,
+      "heart_rate": 74,
+      "bmi": 25.8
+    },
+    "diabetes_duration": 18,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0056",
+    "name": "张艳",
+    "age": 36,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 99.7,
+      "total_cholesterol": 5.3,
+      "hdl_cholesterol": 1.15,
+      "fasting_glucose": 7.87,
+      "hba1c": 8.1
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 153,
+      "diastolic_bp": 87,
+      "heart_rate": 70,
+      "bmi": 29.8
+    },
+    "diabetes_duration": 6,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0057",
+    "name": "周磊",
+    "age": 44,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 91.2,
+      "total_cholesterol": 5.18,
+      "hdl_cholesterol": 1.44,
+      "fasting_glucose": 8.44,
+      "hba1c": 7.6
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 140,
+      "diastolic_bp": 72,
+      "heart_rate": 94,
+      "bmi": 28.7
+    },
+    "diabetes_duration": 12,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0058",
+    "name": "王刚",
+    "age": 75,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 102.4,
+      "total_cholesterol": 4.86,
+      "hdl_cholesterol": 1.95,
+      "fasting_glucose": 7.7,
+      "hba1c": 7.5
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 122,
+      "diastolic_bp": 99,
+      "heart_rate": 99,
+      "bmi": 23.9
+    },
+    "diabetes_duration": 15,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0059",
+    "name": "陈丽",
+    "age": 74,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 117.3,
+      "total_cholesterol": 6.05,
+      "hdl_cholesterol": 1.07,
+      "fasting_glucose": 6.96,
+      "hba1c": 8.7
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 136,
+      "diastolic_bp": 90,
+      "heart_rate": 73,
+      "bmi": 26.3
+    },
+    "diabetes_duration": 9,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0060",
+    "name": "王静",
+    "age": 76,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 129.7,
+      "total_cholesterol": 5.23,
+      "hdl_cholesterol": 1.22,
+      "fasting_glucose": 6.61,
+      "hba1c": 7.2
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 160,
+      "diastolic_bp": 73,
+      "heart_rate": 97,
+      "bmi": 29.1
+    },
+    "diabetes_duration": 12,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0061",
+    "name": "李刚",
+    "age": 50,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 102.6,
+      "total_cholesterol": 5.36,
+      "hdl_cholesterol": 0.91,
+      "fasting_glucose": 6.55,
+      "hba1c": 8.3
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 146,
+      "diastolic_bp": 78,
+      "heart_rate": 85,
+      "bmi": 25.4
+    },
+    "diabetes_duration": 15,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0062",
+    "name": "张芳",
+    "age": 48,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 117.7,
+      "total_cholesterol": 4.96,
+      "hdl_cholesterol": 1.94,
+      "fasting_glucose": 7.48,
+      "hba1c": 6.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 85,
+      "heart_rate": 74,
+      "bmi": 26.6
+    },
+    "diabetes_duration": 20,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0063",
+    "name": "赵敏",
+    "age": 50,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 115.3,
+      "total_cholesterol": 5.12,
+      "hdl_cholesterol": 1.5,
+      "fasting_glucose": 7.28,
+      "hba1c": 8.5
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 152,
+      "diastolic_bp": 90,
+      "heart_rate": 92,
+      "bmi": 27.6
+    },
+    "diabetes_duration": 6,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0064",
+    "name": "黄强",
+    "age": 67,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 95.4,
+      "total_cholesterol": 4.12,
+      "hdl_cholesterol": 1.63,
+      "fasting_glucose": 7.96,
+      "hba1c": 8.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 120,
+      "diastolic_bp": 78,
+      "heart_rate": 87,
+      "bmi": 25.1
+    },
+    "diabetes_duration": 9,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0065",
+    "name": "杨霞",
+    "age": 37,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 109.7,
+      "total_cholesterol": 5.78,
+      "hdl_cholesterol": 1.99,
+      "fasting_glucose": 8.22,
+      "hba1c": 7.4
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 87,
+      "heart_rate": 98,
+      "bmi": 24.6
+    },
+    "diabetes_duration": 4,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0066",
+    "name": "吴明",
+    "age": 78,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 91.3,
+      "total_cholesterol": 6.39,
+      "hdl_cholesterol": 1.59,
+      "fasting_glucose": 8.23,
+      "hba1c": 7.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 139,
+      "diastolic_bp": 98,
+      "heart_rate": 78,
+      "bmi": 25.1
+    },
+    "diabetes_duration": 7,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0067",
+    "name": "刘敏",
+    "age": 54,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 76.1,
+      "total_cholesterol": 5.56,
+      "hdl_cholesterol": 1.8,
+      "fasting_glucose": 7.93,
+      "hba1c": 8.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 144,
+      "diastolic_bp": 70,
+      "heart_rate": 66,
+      "bmi": 24.1
+    },
+    "diabetes_duration": 20,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0068",
+    "name": "刘平",
+    "age": 69,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 103.3,
+      "total_cholesterol": 4.88,
+      "hdl_cholesterol": 1.4,
+      "fasting_glucose": 7.23,
+      "hba1c": 8.2
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 134,
+      "diastolic_bp": 91,
+      "heart_rate": 89,
+      "bmi": 22.5
+    },
+    "diabetes_duration": 12,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0069",
+    "name": "杨刚",
+    "age": 44,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 100.3,
+      "total_cholesterol": 5.77,
+      "hdl_cholesterol": 1.14,
+      "fasting_glucose": 7.84,
+      "hba1c": 7.7
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 126,
+      "diastolic_bp": 99,
+      "heart_rate": 60,
+      "bmi": 28.5
+    },
+    "diabetes_duration": 12,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0070",
+    "name": "张娟",
+    "age": 42,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 58.5,
+      "total_cholesterol": 4.47,
+      "hdl_cholesterol": 1.77,
+      "fasting_glucose": 8.7,
+      "hba1c": 8.3
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 121,
+      "diastolic_bp": 99,
+      "heart_rate": 85,
+      "bmi": 28.2
+    },
+    "diabetes_duration": 12,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0071",
+    "name": "李刚",
+    "age": 75,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 77.2,
+      "total_cholesterol": 4.4,
+      "hdl_cholesterol": 1.05,
+      "fasting_glucose": 8.99,
+      "hba1c": 7.2
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 154,
+      "diastolic_bp": 98,
+      "heart_rate": 65,
+      "bmi": 22.7
+    },
+    "diabetes_duration": 11,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0072",
+    "name": "王涛",
+    "age": 74,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 81.7,
+      "total_cholesterol": 4.88,
+      "hdl_cholesterol": 1.09,
+      "fasting_glucose": 8.29,
+      "hba1c": 6.7
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 141,
+      "diastolic_bp": 94,
+      "heart_rate": 97,
+      "bmi": 24.6
+    },
+    "diabetes_duration": 1,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0073",
+    "name": "王平",
+    "age": 60,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 93.2,
+      "total_cholesterol": 4.42,
+      "hdl_cholesterol": 1.66,
+      "fasting_glucose": 6.82,
+      "hba1c": 7.9
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 142,
+      "diastolic_bp": 71,
+      "heart_rate": 99,
+      "bmi": 29.6
+    },
+    "diabetes_duration": 7,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0074",
+    "name": "张强",
+    "age": 40,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 86.3,
+      "total_cholesterol": 4.29,
+      "hdl_cholesterol": 1.3,
+      "fasting_glucose": 7.39,
+      "hba1c": 6.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 141,
+      "diastolic_bp": 79,
+      "heart_rate": 90,
+      "bmi": 27.4
+    },
+    "diabetes_duration": 4,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0075",
+    "name": "吴静",
+    "age": 70,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 128.3,
+      "total_cholesterol": 6.14,
+      "hdl_cholesterol": 0.92,
+      "fasting_glucose": 7.5,
+      "hba1c": 7.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 154,
+      "diastolic_bp": 95,
+      "heart_rate": 65,
+      "bmi": 25.9
+    },
+    "diabetes_duration": 12,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0076",
+    "name": "张秀",
+    "age": 55,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 122.4,
+      "total_cholesterol": 6.19,
+      "hdl_cholesterol": 1.52,
+      "fasting_glucose": 7.75,
+      "hba1c": 8.3
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 152,
+      "diastolic_bp": 89,
+      "heart_rate": 84,
+      "bmi": 24.7
+    },
+    "diabetes_duration": 4,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0077",
+    "name": "陈秀",
+    "age": 57,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 98.4,
+      "total_cholesterol": 4.14,
+      "hdl_cholesterol": 1.78,
+      "fasting_glucose": 8.86,
+      "hba1c": 6.8
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 137,
+      "diastolic_bp": 71,
+      "heart_rate": 68,
+      "bmi": 28.0
+    },
+    "diabetes_duration": 7,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0078",
+    "name": "李涛",
+    "age": 37,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 64.0,
+      "total_cholesterol": 6.11,
+      "hdl_cholesterol": 0.99,
+      "fasting_glucose": 6.6,
+      "hba1c": 7.6
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 122,
+      "diastolic_bp": 91,
+      "heart_rate": 100,
+      "bmi": 22.8
+    },
+    "diabetes_duration": 3,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0079",
+    "name": "黄明",
+    "age": 70,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 112.4,
+      "total_cholesterol": 4.85,
+      "hdl_cholesterol": 1.42,
+      "fasting_glucose": 7.38,
+      "hba1c": 7.7
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 135,
+      "diastolic_bp": 87,
+      "heart_rate": 94,
+      "bmi": 28.5
+    },
+    "diabetes_duration": 20,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0080",
+    "name": "吴娟",
+    "age": 64,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 122.2,
+      "total_cholesterol": 6.06,
+      "hdl_cholesterol": 1.81,
+      "fasting_glucose": 7.47,
+      "hba1c": 8.6
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 152,
+      "diastolic_bp": 85,
+      "heart_rate": 63,
+      "bmi": 28.0
+    },
+    "diabetes_duration": 16,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0081",
+    "name": "刘平",
+    "age": 58,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 93.7,
+      "total_cholesterol": 5.22,
+      "hdl_cholesterol": 0.97,
+      "fasting_glucose": 7.95,
+      "hba1c": 7.0
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 141,
+      "diastolic_bp": 91,
+      "heart_rate": 99,
+      "bmi": 28.6
+    },
+    "diabetes_duration": 9,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0082",
+    "name": "杨强",
+    "age": 43,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 100.2,
+      "total_cholesterol": 5.98,
+      "hdl_cholesterol": 1.5,
+      "fasting_glucose": 8.29,
+      "hba1c": 7.3
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 153,
+      "diastolic_bp": 71,
+      "heart_rate": 67,
+      "bmi": 25.2
+    },
+    "diabetes_duration": 3,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0083",
+    "name": "赵超",
+    "age": 45,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 96.9,
+      "total_cholesterol": 5.6,
+      "hdl_cholesterol": 1.89,
+      "fasting_glucose": 8.22,
+      "hba1c": 8.1
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 159,
+      "diastolic_bp": 75,
+      "heart_rate": 85,
+      "bmi": 27.9
+    },
+    "diabetes_duration": 7,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0084",
+    "name": "陈敏",
+    "age": 36,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 64.3,
+      "total_cholesterol": 4.93,
+      "hdl_cholesterol": 1.85,
+      "fasting_glucose": 7.51,
+      "hba1c": 7.4
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 154,
+      "diastolic_bp": 87,
+      "heart_rate": 61,
+      "bmi": 24.7
+    },
+    "diabetes_duration": 16,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0085",
+    "name": "赵磊",
+    "age": 37,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 55.5,
+      "total_cholesterol": 5.62,
+      "hdl_cholesterol": 1.72,
+      "fasting_glucose": 8.42,
+      "hba1c": 7.5
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 121,
+      "diastolic_bp": 94,
+      "heart_rate": 62,
+      "bmi": 25.2
+    },
+    "diabetes_duration": 2,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0086",
+    "name": "王霞",
+    "age": 50,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 99.0,
+      "total_cholesterol": 5.28,
+      "hdl_cholesterol": 1.56,
+      "fasting_glucose": 8.92,
+      "hba1c": 7.9
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 124,
+      "diastolic_bp": 93,
+      "heart_rate": 84,
+      "bmi": 25.3
+    },
+    "diabetes_duration": 19,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0087",
+    "name": "李艳",
+    "age": 36,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 97.7,
+      "total_cholesterol": 5.29,
+      "hdl_cholesterol": 0.9,
+      "fasting_glucose": 8.03,
+      "hba1c": 7.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 133,
+      "diastolic_bp": 74,
+      "heart_rate": 89,
+      "bmi": 24.7
+    },
+    "diabetes_duration": 2,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0088",
+    "name": "李丽",
+    "age": 56,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 70.5,
+      "total_cholesterol": 4.75,
+      "hdl_cholesterol": 1.49,
+      "fasting_glucose": 7.19,
+      "hba1c": 8.3
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 142,
+      "diastolic_bp": 78,
+      "heart_rate": 84,
+      "bmi": 22.9
+    },
+    "diabetes_duration": 13,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0089",
+    "name": "李静",
+    "age": 70,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 70.9,
+      "total_cholesterol": 4.24,
+      "hdl_cholesterol": 1.1,
+      "fasting_glucose": 6.65,
+      "hba1c": 7.5
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 132,
+      "diastolic_bp": 77,
+      "heart_rate": 73,
+      "bmi": 26.5
+    },
+    "diabetes_duration": 19,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0090",
+    "name": "赵平",
+    "age": 47,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 101.5,
+      "total_cholesterol": 6.25,
+      "hdl_cholesterol": 1.78,
+      "fasting_glucose": 8.45,
+      "hba1c": 8.9
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 145,
+      "diastolic_bp": 81,
+      "heart_rate": 95,
+      "bmi": 26.3
+    },
+    "diabetes_duration": 14,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0091",
+    "name": "周杰",
+    "age": 66,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 74.5,
+      "total_cholesterol": 4.24,
+      "hdl_cholesterol": 1.13,
+      "fasting_glucose": 8.57,
+      "hba1c": 7.2
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 131,
+      "diastolic_bp": 72,
+      "heart_rate": 64,
+      "bmi": 22.1
+    },
+    "diabetes_duration": 16,
+    "has_cvd": true,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0092",
+    "name": "周强",
+    "age": 66,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 124.1,
+      "total_cholesterol": 5.23,
+      "hdl_cholesterol": 1.45,
+      "fasting_glucose": 8.83,
+      "hba1c": 6.9
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 144,
+      "diastolic_bp": 100,
+      "heart_rate": 75,
+      "bmi": 23.4
+    },
+    "diabetes_duration": 19,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0093",
+    "name": "赵明",
+    "age": 66,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 122.3,
+      "total_cholesterol": 5.33,
+      "hdl_cholesterol": 1.57,
+      "fasting_glucose": 7.91,
+      "hba1c": 7.1
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 160,
+      "diastolic_bp": 73,
+      "heart_rate": 60,
+      "bmi": 26.0
+    },
+    "diabetes_duration": 2,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0094",
+    "name": "赵平",
+    "age": 36,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 71.8,
+      "total_cholesterol": 6.37,
+      "hdl_cholesterol": 1.73,
+      "fasting_glucose": 8.31,
+      "hba1c": 7.0
+    },
+    "medications": [
+      "metformin",
+      "irbesartan",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 160,
+      "diastolic_bp": 78,
+      "heart_rate": 94,
+      "bmi": 24.5
+    },
+    "diabetes_duration": 5,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0095",
+    "name": "王军",
+    "age": 75,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 110.7,
+      "total_cholesterol": 4.39,
+      "hdl_cholesterol": 0.99,
+      "fasting_glucose": 8.67,
+      "hba1c": 7.9
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 125,
+      "diastolic_bp": 95,
+      "heart_rate": 71,
+      "bmi": 24.0
+    },
+    "diabetes_duration": 9,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "limited"
+  },
+  {
+    "id": "VP0096",
+    "name": "王秀",
+    "age": 45,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 93.7,
+      "total_cholesterol": 4.89,
+      "hdl_cholesterol": 1.35,
+      "fasting_glucose": 6.59,
+      "hba1c": 6.9
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 147,
+      "diastolic_bp": 76,
+      "heart_rate": 84,
+      "bmi": 28.8
+    },
+    "diabetes_duration": 5,
+    "has_cvd": false,
+    "has_hypoglycemia_history": true,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0097",
+    "name": "黄刚",
+    "age": 50,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes"
+    ],
+    "lab_results": {
+      "creatinine": 88.0,
+      "total_cholesterol": 6.15,
+      "hdl_cholesterol": 1.44,
+      "fasting_glucose": 7.5,
+      "hba1c": 7.3
+    },
+    "medications": [
+      "metformin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 124,
+      "diastolic_bp": 86,
+      "heart_rate": 68,
+      "bmi": 25.6
+    },
+    "diabetes_duration": 11,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0098",
+    "name": "吴明",
+    "age": 56,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 101.3,
+      "total_cholesterol": 4.0,
+      "hdl_cholesterol": 1.16,
+      "fasting_glucose": 8.7,
+      "hba1c": 6.9
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 156,
+      "diastolic_bp": 76,
+      "heart_rate": 81,
+      "bmi": 26.5
+    },
+    "diabetes_duration": 8,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0099",
+    "name": "刘涛",
+    "age": 53,
+    "gender": "female",
+    "diagnoses": [
+      "type_2_diabetes",
+      "dyslipidemia"
+    ],
+    "lab_results": {
+      "creatinine": 94.8,
+      "total_cholesterol": 6.19,
+      "hdl_cholesterol": 1.6,
+      "fasting_glucose": 7.94,
+      "hba1c": 8.2
+    },
+    "medications": [
+      "metformin",
+      "atorvastatin"
+    ],
+    "vital_signs": {
+      "systolic_bp": 134,
+      "diastolic_bp": 71,
+      "heart_rate": 98,
+      "bmi": 22.2
+    },
+    "diabetes_duration": 12,
+    "has_cvd": true,
+    "has_hypoglycemia_history": false,
+    "is_smoker": true,
+    "life_expectancy": "long"
+  },
+  {
+    "id": "VP0100",
+    "name": "张秀",
+    "age": 39,
+    "gender": "male",
+    "diagnoses": [
+      "type_2_diabetes",
+      "hypertension"
+    ],
+    "lab_results": {
+      "creatinine": 111.7,
+      "total_cholesterol": 5.29,
+      "hdl_cholesterol": 1.43,
+      "fasting_glucose": 8.87,
+      "hba1c": 6.6
+    },
+    "medications": [
+      "metformin",
+      "irbesartan"
+    ],
+    "vital_signs": {
+      "systolic_bp": 153,
+      "diastolic_bp": 70,
+      "heart_rate": 98,
+      "bmi": 28.6
+    },
+    "diabetes_duration": 10,
+    "has_cvd": false,
+    "has_hypoglycemia_history": false,
+    "is_smoker": false,
+    "life_expectancy": "long"
+  }
+]

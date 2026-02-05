@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>打开前端界面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        .link-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 5px;
+        }
+        a:hover { background: #1976D2; }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>医学Agent系统 - 访问指南</h1>
+        
+        <h2>方式1：直接打开HTML文件（推荐）</h2>
+        <div class="link-box">
+            <p>由于权限限制，最简单的方式是直接在浏览器中打开HTML文件：</p>
+            <p><strong>文件路径：</strong></p>
+            <code>/home/cly/2026-02-03agent-skills/medical-agent-system/frontend/index.html</code>
+            <p style="margin-top: 15px;">
+                <strong>操作步骤：</strong>
+            </p>
+            <ol>
+                <li>在文件管理器中找到该文件</li>
+                <li>右键点击 → 选择"用浏览器打开"</li>
+                <li>或者直接双击文件（如果已设置默认浏览器）</li>
+            </ol>
+        </div>
+
+        <h2>方式2：手动启动HTTP服务器</h2>
+        <div class="link-box">
+            <p>在终端中运行以下命令：</p>
+            <code style="display: block; padding: 10px; margin: 10px 0;">
+                cd /home/cly/2026-02-03agent-skills/medical-agent-system/frontend<br>
+                python3 -m http.server 8080
+            </code>
+            <p>然后访问：<a href="http://localhost:8080" target="_blank">http://localhost:8080</a></p>
+        </div>
+
+        <h2>后端API服务</h2>
+        <div class="link-box">
+            <p>后端服务正在运行在：</p>
+            <p>
+                <a href="http://localhost:8001" target="_blank">http://localhost:8001</a> - API根路径
+            </p>
+            <p>
+                <a href="http://localhost:8001/docs" target="_blank">http://localhost:8001/docs</a> - Swagger API文档
+            </p>
+            <p>
+                <a href="http://localhost:8001/api/agents" target="_blank">http://localhost:8001/api/agents</a> - Agent列表
+            </p>
+        </div>
+
+        <h2>注意事项</h2>
+        <div class="link-box">
+            <p>⚠️ 如果使用 <code>file://</code> 协议打开HTML文件，可能会遇到CORS问题。</p>
+            <p>✅ 推荐使用HTTP服务器方式访问，或者直接打开HTML文件（现代浏览器通常允许本地文件访问本地API）。</p>
+        </div>
+    </div>
+</body>
+</html>

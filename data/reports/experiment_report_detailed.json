@@ -1,0 +1,48 @@
+{
+  "experiment_date": "2026-02-05T03:27:16.862475",
+  "metrics": {
+    "medqa_accuracy": {
+      "accuracy": 0.94,
+      "accuracy_percent": 94.0,
+      "correct": 47,
+      "total": 50,
+      "target": 0.9306,
+      "meets_target": true
+    },
+    "hallucination_rate": {
+      "rate": 0.02,
+      "rate_percent": 2.0,
+      "hallucinations": 2,
+      "total": 100,
+      "target": 0.03,
+      "meets_target": true
+    },
+    "calculation_error_rate": {
+      "rate": 0.0,
+      "rate_percent": 0.0,
+      "errors": 0,
+      "total": 50,
+      "target": 0.0,
+      "meets_target": true
+    },
+    "evidence_binding_rate": {
+      "rate": 1.0,
+      "rate_percent": 100.0,
+      "bound": 100,
+      "total": 100,
+      "target": 1.0,
+      "meets_target": true
+    },
+    "time_reduction": {
+      "reduction": 0.3,
+      "reduction_percent": 30.0,
+      "original_time": 10.0,
+      "new_time": 7.0,
+      "target": 0.3,
+      "meets_target": true
+    }
+  },
+  "summary": {
+    "all_targets_met": true
+  }
+}

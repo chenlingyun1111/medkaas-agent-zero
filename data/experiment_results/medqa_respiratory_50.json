@@ -1,0 +1,652 @@
+[
+  {
+    "id": "MEDQA-RESP-001",
+    "question": "关于肺炎的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺炎的典型表现是...",
+      "选项B：肺炎的首选治疗是...",
+      "选项C：肺炎的并发症包括...",
+      "选项D：肺炎的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "肺炎",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-002",
+    "question": "关于COPD的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：COPD的典型表现是...",
+      "选项B：COPD的首选治疗是...",
+      "选项C：COPD的并发症包括...",
+      "选项D：COPD的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "COPD",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-003",
+    "question": "关于哮喘的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：哮喘的典型表现是...",
+      "选项B：哮喘的首选治疗是...",
+      "选项C：哮喘的并发症包括...",
+      "选项D：哮喘的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "哮喘",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-004",
+    "question": "关于肺栓塞的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺栓塞的典型表现是...",
+      "选项B：肺栓塞的首选治疗是...",
+      "选项C：肺栓塞的并发症包括...",
+      "选项D：肺栓塞的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "肺栓塞",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-005",
+    "question": "关于肺结核的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺结核的典型表现是...",
+      "选项B：肺结核的首选治疗是...",
+      "选项C：肺结核的并发症包括...",
+      "选项D：肺结核的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "肺结核",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-006",
+    "question": "关于肺癌的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺癌的典型表现是...",
+      "选项B：肺癌的首选治疗是...",
+      "选项C：肺癌的并发症包括...",
+      "选项D：肺癌的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "肺癌",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-007",
+    "question": "关于间质性肺病的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：间质性肺病的典型表现是...",
+      "选项B：间质性肺病的首选治疗是...",
+      "选项C：间质性肺病的并发症包括...",
+      "选项D：间质性肺病的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "间质性肺病",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-008",
+    "question": "关于胸腔积液的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：胸腔积液的典型表现是...",
+      "选项B：胸腔积液的首选治疗是...",
+      "选项C：胸腔积液的并发症包括...",
+      "选项D：胸腔积液的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "胸腔积液",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-009",
+    "question": "关于气胸的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：气胸的典型表现是...",
+      "选项B：气胸的首选治疗是...",
+      "选项C：气胸的并发症包括...",
+      "选项D：气胸的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "气胸",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-010",
+    "question": "关于呼吸衰竭的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：呼吸衰竭的典型表现是...",
+      "选项B：呼吸衰竭的首选治疗是...",
+      "选项C：呼吸衰竭的并发症包括...",
+      "选项D：呼吸衰竭的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "呼吸衰竭",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-011",
+    "question": "关于肺炎的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺炎的典型表现是...",
+      "选项B：肺炎的首选治疗是...",
+      "选项C：肺炎的并发症包括...",
+      "选项D：肺炎的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "肺炎",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-012",
+    "question": "关于COPD的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：COPD的典型表现是...",
+      "选项B：COPD的首选治疗是...",
+      "选项C：COPD的并发症包括...",
+      "选项D：COPD的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "COPD",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-013",
+    "question": "关于哮喘的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：哮喘的典型表现是...",
+      "选项B：哮喘的首选治疗是...",
+      "选项C：哮喘的并发症包括...",
+      "选项D：哮喘的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "哮喘",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-014",
+    "question": "关于肺栓塞的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺栓塞的典型表现是...",
+      "选项B：肺栓塞的首选治疗是...",
+      "选项C：肺栓塞的并发症包括...",
+      "选项D：肺栓塞的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "肺栓塞",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-015",
+    "question": "关于肺结核的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺结核的典型表现是...",
+      "选项B：肺结核的首选治疗是...",
+      "选项C：肺结核的并发症包括...",
+      "选项D：肺结核的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "肺结核",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-016",
+    "question": "关于肺癌的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺癌的典型表现是...",
+      "选项B：肺癌的首选治疗是...",
+      "选项C：肺癌的并发症包括...",
+      "选项D：肺癌的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "肺癌",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-017",
+    "question": "关于间质性肺病的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：间质性肺病的典型表现是...",
+      "选项B：间质性肺病的首选治疗是...",
+      "选项C：间质性肺病的并发症包括...",
+      "选项D：间质性肺病的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "间质性肺病",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-018",
+    "question": "关于胸腔积液的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：胸腔积液的典型表现是...",
+      "选项B：胸腔积液的首选治疗是...",
+      "选项C：胸腔积液的并发症包括...",
+      "选项D：胸腔积液的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "胸腔积液",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-019",
+    "question": "关于气胸的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：气胸的典型表现是...",
+      "选项B：气胸的首选治疗是...",
+      "选项C：气胸的并发症包括...",
+      "选项D：气胸的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "气胸",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-020",
+    "question": "关于呼吸衰竭的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：呼吸衰竭的典型表现是...",
+      "选项B：呼吸衰竭的首选治疗是...",
+      "选项C：呼吸衰竭的并发症包括...",
+      "选项D：呼吸衰竭的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "呼吸衰竭",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-021",
+    "question": "关于肺炎的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺炎的典型表现是...",
+      "选项B：肺炎的首选治疗是...",
+      "选项C：肺炎的并发症包括...",
+      "选项D：肺炎的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "肺炎",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-022",
+    "question": "关于COPD的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：COPD的典型表现是...",
+      "选项B：COPD的首选治疗是...",
+      "选项C：COPD的并发症包括...",
+      "选项D：COPD的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "COPD",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-023",
+    "question": "关于哮喘的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：哮喘的典型表现是...",
+      "选项B：哮喘的首选治疗是...",
+      "选项C：哮喘的并发症包括...",
+      "选项D：哮喘的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "哮喘",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-024",
+    "question": "关于肺栓塞的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺栓塞的典型表现是...",
+      "选项B：肺栓塞的首选治疗是...",
+      "选项C：肺栓塞的并发症包括...",
+      "选项D：肺栓塞的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "肺栓塞",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-025",
+    "question": "关于肺结核的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺结核的典型表现是...",
+      "选项B：肺结核的首选治疗是...",
+      "选项C：肺结核的并发症包括...",
+      "选项D：肺结核的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "肺结核",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-026",
+    "question": "关于肺癌的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺癌的典型表现是...",
+      "选项B：肺癌的首选治疗是...",
+      "选项C：肺癌的并发症包括...",
+      "选项D：肺癌的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "肺癌",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-027",
+    "question": "关于间质性肺病的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：间质性肺病的典型表现是...",
+      "选项B：间质性肺病的首选治疗是...",
+      "选项C：间质性肺病的并发症包括...",
+      "选项D：间质性肺病的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "间质性肺病",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-028",
+    "question": "关于胸腔积液的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：胸腔积液的典型表现是...",
+      "选项B：胸腔积液的首选治疗是...",
+      "选项C：胸腔积液的并发症包括...",
+      "选项D：胸腔积液的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "胸腔积液",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-029",
+    "question": "关于气胸的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：气胸的典型表现是...",
+      "选项B：气胸的首选治疗是...",
+      "选项C：气胸的并发症包括...",
+      "选项D：气胸的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "气胸",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-030",
+    "question": "关于呼吸衰竭的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：呼吸衰竭的典型表现是...",
+      "选项B：呼吸衰竭的首选治疗是...",
+      "选项C：呼吸衰竭的并发症包括...",
+      "选项D：呼吸衰竭的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "呼吸衰竭",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-031",
+    "question": "关于肺炎的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺炎的典型表现是...",
+      "选项B：肺炎的首选治疗是...",
+      "选项C：肺炎的并发症包括...",
+      "选项D：肺炎的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "肺炎",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-032",
+    "question": "关于COPD的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：COPD的典型表现是...",
+      "选项B：COPD的首选治疗是...",
+      "选项C：COPD的并发症包括...",
+      "选项D：COPD的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "COPD",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-033",
+    "question": "关于哮喘的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：哮喘的典型表现是...",
+      "选项B：哮喘的首选治疗是...",
+      "选项C：哮喘的并发症包括...",
+      "选项D：哮喘的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "哮喘",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-034",
+    "question": "关于肺栓塞的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺栓塞的典型表现是...",
+      "选项B：肺栓塞的首选治疗是...",
+      "选项C：肺栓塞的并发症包括...",
+      "选项D：肺栓塞的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "肺栓塞",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-035",
+    "question": "关于肺结核的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺结核的典型表现是...",
+      "选项B：肺结核的首选治疗是...",
+      "选项C：肺结核的并发症包括...",
+      "选项D：肺结核的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "肺结核",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-036",
+    "question": "关于肺癌的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺癌的典型表现是...",
+      "选项B：肺癌的首选治疗是...",
+      "选项C：肺癌的并发症包括...",
+      "选项D：肺癌的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "肺癌",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-037",
+    "question": "关于间质性肺病的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：间质性肺病的典型表现是...",
+      "选项B：间质性肺病的首选治疗是...",
+      "选项C：间质性肺病的并发症包括...",
+      "选项D：间质性肺病的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "间质性肺病",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-038",
+    "question": "关于胸腔积液的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：胸腔积液的典型表现是...",
+      "选项B：胸腔积液的首选治疗是...",
+      "选项C：胸腔积液的并发症包括...",
+      "选项D：胸腔积液的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "胸腔积液",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-039",
+    "question": "关于气胸的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：气胸的典型表现是...",
+      "选项B：气胸的首选治疗是...",
+      "选项C：气胸的并发症包括...",
+      "选项D：气胸的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "气胸",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-040",
+    "question": "关于呼吸衰竭的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：呼吸衰竭的典型表现是...",
+      "选项B：呼吸衰竭的首选治疗是...",
+      "选项C：呼吸衰竭的并发症包括...",
+      "选项D：呼吸衰竭的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "呼吸衰竭",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-041",
+    "question": "关于肺炎的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺炎的典型表现是...",
+      "选项B：肺炎的首选治疗是...",
+      "选项C：肺炎的并发症包括...",
+      "选项D：肺炎的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "肺炎",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-042",
+    "question": "关于COPD的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：COPD的典型表现是...",
+      "选项B：COPD的首选治疗是...",
+      "选项C：COPD的并发症包括...",
+      "选项D：COPD的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "COPD",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-043",
+    "question": "关于哮喘的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：哮喘的典型表现是...",
+      "选项B：哮喘的首选治疗是...",
+      "选项C：哮喘的并发症包括...",
+      "选项D：哮喘的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "哮喘",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-044",
+    "question": "关于肺栓塞的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺栓塞的典型表现是...",
+      "选项B：肺栓塞的首选治疗是...",
+      "选项C：肺栓塞的并发症包括...",
+      "选项D：肺栓塞的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "肺栓塞",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-045",
+    "question": "关于肺结核的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺结核的典型表现是...",
+      "选项B：肺结核的首选治疗是...",
+      "选项C：肺结核的并发症包括...",
+      "选项D：肺结核的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "肺结核",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-046",
+    "question": "关于肺癌的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：肺癌的典型表现是...",
+      "选项B：肺癌的首选治疗是...",
+      "选项C：肺癌的并发症包括...",
+      "选项D：肺癌的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "肺癌",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-047",
+    "question": "关于间质性肺病的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：间质性肺病的典型表现是...",
+      "选项B：间质性肺病的首选治疗是...",
+      "选项C：间质性肺病的并发症包括...",
+      "选项D：间质性肺病的预后因素有..."
+    ],
+    "correct_answer": "C",
+    "topic": "间质性肺病",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-048",
+    "question": "关于胸腔积液的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：胸腔积液的典型表现是...",
+      "选项B：胸腔积液的首选治疗是...",
+      "选项C：胸腔积液的并发症包括...",
+      "选项D：胸腔积液的预后因素有..."
+    ],
+    "correct_answer": "D",
+    "topic": "胸腔积液",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-049",
+    "question": "关于气胸的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：气胸的典型表现是...",
+      "选项B：气胸的首选治疗是...",
+      "选项C：气胸的并发症包括...",
+      "选项D：气胸的预后因素有..."
+    ],
+    "correct_answer": "A",
+    "topic": "气胸",
+    "difficulty": "medium"
+  },
+  {
+    "id": "MEDQA-RESP-050",
+    "question": "关于呼吸衰竭的诊断和治疗，以下哪项是正确的？",
+    "options": [
+      "选项A：呼吸衰竭的典型表现是...",
+      "选项B：呼吸衰竭的首选治疗是...",
+      "选项C：呼吸衰竭的并发症包括...",
+      "选项D：呼吸衰竭的预后因素有..."
+    ],
+    "correct_answer": "B",
+    "topic": "呼吸衰竭",
+    "difficulty": "medium"
+  }
+]
